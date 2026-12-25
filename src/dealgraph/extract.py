@@ -40,6 +40,10 @@ that states it.
 - Answer in JSON without line breaks."""
 
 
+# What a document about one company calls it without saying so first.
+COMPANY = ("bolaget", "company")
+
+
 class Found(BaseModel):
     facts: list[Fact]
 
@@ -77,13 +81,18 @@ def check(document: Document, head: Head, found: Form) -> tuple[Form, str | None
     if found.line not in range(len(document.lines)):
         return found, "it points to no line"
     text = letters(document.text)
-    called = {_term(p.called): p.name for p in head.parties if p.called}
+    parties = [p.name for p in head.parties]
+    called = dict.fromkeys(COMPANY, parties[0]) if len(parties) == 1 else {}
+    called |= {_term(p.called): p.name for p in head.parties if p.called}
     names = {}
     for name in NAMES & found.model_fields_set:
         if value := getattr(found, name):
             names[name] = called.get(_term(value), value)
-            if len(value) > 80 or not letters(value) or letters(names[name]) not in text:
+            if len(value) > 80 or _term(names[name]) in ("", *COMPANY) or letters(names[name]) not in text:
                 return found, f'"{value}" is not a name in the document'
+    # The other party of a contract between two is one of the two.
+    if len(parties) == 2 and names.get("company") in parties and names.get("other", parties[0]) not in parties:
+        names["other"] = next(p for p in parties if p != names["company"])
     return found.model_copy(update=names), None
 
 

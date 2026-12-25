@@ -48,7 +48,7 @@ sequenceDiagram
 The model points to a line by its number instead of copying the sentence. That is faster, and a quote can't be wrong,
 because the program takes it from the document.
 
-There are 17 kinds of facts, such as *owns*, *guarantee*, *change of control* and *release*. One of them, *no
+There are 16 kinds of facts, such as *owns*, *guarantee*, *change of control* and *release*. One of them, *no
 assignment*, is no risk in a sale of shares. It is there because the model otherwise takes "the contract may not be
 transferred" for a clause about a new owner. Now such sentences have a place to go.
 

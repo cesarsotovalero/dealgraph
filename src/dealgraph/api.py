@@ -7,10 +7,12 @@ server listens on your own computer, and "viewing as" shows what others would se
 import io
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
 import pypdfium2 as pdfium
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -20,6 +22,8 @@ from dealgraph.flags import Step, findings, owns
 from dealgraph.graph import Graph
 from dealgraph.model import ModelError
 from dealgraph.room import Room
+
+PDFIUM = Lock()  # it breaks when two threads use it
 
 
 class Decision(BaseModel):
@@ -93,14 +97,15 @@ class Views:
     def document(self, viewer: int, document: str) -> dict[str, Any]:
         g, d = self.find(viewer, document)
         reading = g.documents[d.path][1]
-        sheets = pages(self.room.folder / d.path, d.sha256)
         starts = [0, *(i + 1 for i, c in enumerate(d.text) if c == PAGE)]
         lines = []
-        for i, line in enumerate(d.lines):
-            page = d.page(line.start)
-            first = starts[page - 1]
-            boxes = sheets[page - 1].boxes(line.start - first, line.end - first) if sheets else []
-            lines.append({"text": d.quote(i), "page": page, "boxes": boxes})
+        with PDFIUM:
+            sheets = pages(self.room.folder / d.path, d.sha256)
+            for i, line in enumerate(d.lines):
+                page = d.page(line.start)
+                first = starts[page - 1]
+                boxes = sheets[page - 1].boxes(line.start - first, line.end - first) if sheets else []
+                lines.append({"text": d.quote(i), "page": page, "boxes": boxes})
         return {
             "id": d.id,
             "path": d.path,
@@ -116,7 +121,9 @@ class Views:
 
     def page(self, viewer: int, document: str, number: int) -> bytes:
         _, d = self.find(viewer, document)
-        return pages(self.room.folder / d.path, d.sha256)[number - 1].picture()
+        with PDFIUM:
+            sheets = dict(enumerate(pages(self.room.folder / d.path, d.sha256), 1))
+            return sheets[number].picture()
 
     def names(self, viewer: int) -> dict[str, Any]:
         g = self.graph(viewer)
@@ -227,6 +234,8 @@ def pages(path: Path, sha256: str) -> list[Sheet]:
 def app(room: Room, web: Path) -> FastAPI:
     views = Views(room)
     api = FastAPI(title="DealGraph", docs_url="/api/docs", openapi_url="/api/openapi.json")
+    # Without it, a web page in the same browser could give itself the address of this server and read the data room.
+    api.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]"])
 
     @api.exception_handler(KeyError)
     @api.exception_handler(StopIteration)

@@ -26,7 +26,7 @@ export function Risks() {
   return (
     <>
       <h1>
-        {data.length} risks in the sale of {deal.target}
+        {data.length} {data.length === 1 ? 'risk' : 'risks'} in the sale of {deal.target}
       </h1>
       <div className="tabs" role="group" aria-label="Kind of risk">
         {[undefined, ...areas].map((a) => (

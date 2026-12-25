@@ -25,7 +25,7 @@ dealgraph = "dealgraph.cli:main"
 Repository = "https://github.com/cesarsotovalero/dealgraph"
 
 [dependency-groups]
-dev = ["fpdf2>=2.9", "hypothesis>=6.179", "pytest>=9.2", "ruff>=0.17", "ty>=1.5"]
+dev = ["fpdf2>=2.9", "pytest>=9.2", "ruff>=0.17", "ty>=1.5"]
 
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]

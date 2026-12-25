@@ -9,7 +9,7 @@ import tomllib
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date
-from fnmatch import fnmatch
+from fnmatch import fnmatchcase
 from functools import cached_property
 from pathlib import Path
 from typing import Any
@@ -73,7 +73,7 @@ class Deal:
         )
 
     def may_open(self, viewer: str, path: str) -> bool:
-        return any(fnmatch(path, pattern) for pattern in self.viewers[viewer])
+        return any(fnmatchcase(path, pattern) for pattern in self.viewers[viewer])
 
 
 @dataclass(frozen=True, order=True)

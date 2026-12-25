@@ -65,31 +65,33 @@ function Decide({ first }: { first: Names }) {
           </ul>
         </section>
       )}
-      <section className="folder">
-        <h2>Written in several ways</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Organisation number</th>
-              <th>Also written</th>
-            </tr>
-          </thead>
-          <tbody>
-            {several.map((e) => (
-              <tr key={e.id}>
-                <td>{e.name}</td>
-                <td>{e.number ?? 'None in the documents'}</td>
-                <td>
-                  {Object.keys(e.names)
-                    .filter((n) => n !== e.name)
-                    .join(', ')}
-                </td>
+      {several.length > 0 && (
+        <section className="folder">
+          <h2>Written in several ways</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Organisation number</th>
+                <th>Also written</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+            </thead>
+            <tbody>
+              {several.map((e) => (
+                <tr key={e.id}>
+                  <td>{e.name}</td>
+                  <td>{e.number ?? 'None in the documents'}</td>
+                  <td>
+                    {Object.keys(e.names)
+                      .filter((n) => n !== e.name)
+                      .join(', ')}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
     </>
   )
 }

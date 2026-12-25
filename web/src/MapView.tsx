@@ -1,5 +1,4 @@
 import {
-  forceCollide,
   forceLink,
   forceManyBody,
   forceSimulation,
@@ -31,7 +30,6 @@ type Placed = Node & SimulationNodeDatum & { x: number; y: number }
 /** Places the names. The same data always gives the same picture, because d3 starts from fixed positions. */
 export function place(nodes: Node[], links: Link[]): Map<string, Placed> {
   const placed = nodes.map((n) => ({ ...n })) as Placed[]
-  const wide = (n: Node) => n.name.length * 4.4 + 16
   forceSimulation(placed)
     .force(
       'link',
@@ -41,19 +39,39 @@ export function place(nodes: Node[], links: Link[]): Map<string, Placed> {
         .strength(0.25),
     )
     .force('push', forceManyBody().strength(-700))
-    .force(
-      'room',
-      forceCollide<Placed>((n) => wide(n) * 0.62),
-    )
     .force('x', forceX<Placed>(WIDTH / 2).strength((n) => (n.target ? 0.5 : 0.05)))
     .force('y', forceY<Placed>(HEIGHT / 2).strength((n) => (n.target ? 0.5 : 0.13)))
     .stop()
     .tick(320)
-  for (const n of placed) {
-    n.x = Math.max(wide(n), Math.min(WIDTH - wide(n), n.x))
-    n.y = Math.max(24, Math.min(HEIGHT - 24, n.y))
-  }
+  for (let round = 0; round < 300 && spread(placed); round++);
   return new Map(placed.map((n) => [n.id, n]))
+}
+
+const half = (n: Node) => n.name.length * 4 + 10
+
+/** Moves names that cover each other a little apart, up or down before sideways. Says whether it moved any. */
+function spread(names: Placed[]): boolean {
+  let moved = false
+  for (const [i, a] of names.entries()) {
+    for (const b of names.slice(i + 1)) {
+      const x = half(a) + half(b) + 14 - Math.abs(a.x - b.x)
+      const y = 42 - Math.abs(a.y - b.y)
+      if (x <= 0.5 || y <= 0.5) continue
+      moved = true
+      if (x < y) {
+        const step = (a.x < b.x ? -x : x) / 2
+        a.x += step
+        b.x -= step
+      } else {
+        const step = (a.y < b.y ? -y : y) / 2
+        a.y += step
+        b.y -= step
+      }
+    }
+    a.x = Math.max(half(a) + 8, Math.min(WIDTH - half(a) - 8, a.x))
+    a.y = Math.max(24, Math.min(HEIGHT - 24, a.y))
+  }
+  return moved
 }
 
 export function MapView() {
@@ -113,9 +131,9 @@ export function MapView() {
               }}
             >
               <rect
-                x={-(n.name.length * 4 + 10)}
+                x={-half(n)}
                 y={-15}
-                width={n.name.length * 8 + 20}
+                width={half(n) * 2}
                 height={30}
                 rx={n.person ? 15 : 2}
               />
