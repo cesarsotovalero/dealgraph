@@ -47,6 +47,11 @@ export function place(nodes: Node[], links: Link[]): Map<string, Placed> {
   return new Map(placed.map((n) => [n.id, n]))
 }
 
+/** On a phone the map is wider than the screen. The company for sale is in the middle. */
+function center(frame: HTMLDivElement | null) {
+  frame?.scrollTo((frame.scrollWidth - frame.clientWidth) / 2, 0)
+}
+
 const half = (n: Node) => n.name.length * 4 + 10
 
 /** Moves names that cover each other a little apart, up or down before sideways. Says whether it moved any. */
@@ -83,7 +88,9 @@ export function MapView() {
   const drawn = useMemo(() => {
     const links = data?.links.filter((l) => kinds.has(l.kind)) ?? []
     const used = new Set(links.flatMap((l) => [l.from, l.to]))
-    return { links, places: place(data?.nodes.filter((n) => used.has(n.id)) ?? [], links) }
+    const places = place(data?.nodes.filter((n) => used.has(n.id)) ?? [], links)
+    const heights = places.size ? [...places.values()].map((n) => n.y) : [HEIGHT / 2]
+    return { links, places, top: Math.min(...heights) - 45, bottom: Math.max(...heights) + 45 }
   }, [data, kinds])
   if (error) return <p className="problem">{error}</p>
   if (!data) return <p className="quiet">Drawing the map</p>
@@ -106,8 +113,8 @@ export function MapView() {
             </label>
           ))}
       </div>
-      <div className="map-frame">
-        <svg className="map" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="Map of companies and people">
+      <div className="map-frame" ref={center}>
+        <svg className="map" viewBox={`0 ${drawn.top} ${WIDTH} ${drawn.bottom - drawn.top}`} role="img" aria-label="Map of companies and people">
           {drawn.links.map((l) => {
             const a = drawn.places.get(l.from)!
             const b = drawn.places.get(l.to)!

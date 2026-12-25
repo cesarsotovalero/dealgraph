@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { type Finding, type Step, useData, useRoom } from './api'
 import { Beside } from './Beside'
 import { Thread } from './Thread'
@@ -9,6 +9,7 @@ export function Risks() {
   const [area, setArea] = useState<string>()
   const [chosen, setChosen] = useState<string>()
   const [open, setOpen] = useState<Step>()
+  const detail = useRef<HTMLElement>(null)
   if (error) return <p className="problem">{error}</p>
   if (!data) return <p className="quiet">Looking for risks</p>
   // Those that connect the most documents first, because they are the hardest to see for a reader.
@@ -23,6 +24,11 @@ export function Risks() {
         <p>That says little about a sale if the data room is new. Check under Documents that each one was read.</p>
       </>
     )
+  const choose = (title: string) => {
+    setChosen(title)
+    // On a phone the steps are below the list.
+    if (matchMedia('(max-width: 52rem)').matches) detail.current?.scrollIntoView({ behavior: 'smooth' })
+  }
   return (
     <>
       <h1>
@@ -39,14 +45,14 @@ export function Risks() {
         <ul className="list">
           {shown.map((f) => (
             <li key={f.title}>
-              <button type="button" aria-pressed={f === finding} onClick={() => setChosen(f.title)}>
+              <button type="button" aria-pressed={f === finding} onClick={() => choose(f.title)}>
                 {f.title}
                 <small>{count(f) > 1 ? `Connects ${count(f)} documents` : 'In one document'}</small>
               </button>
             </li>
           ))}
         </ul>
-        <section aria-live="polite">
+        <section aria-live="polite" ref={detail}>
           <h2>{finding.title}</h2>
           <p>{finding.why}</p>
           <Thread steps={finding.steps} onOpen={setOpen} />

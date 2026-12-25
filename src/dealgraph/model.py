@@ -27,8 +27,8 @@ class Cache(Protocol):
 class Model:
     def __init__(self, cache: Cache | None = None) -> None:
         self.cache = cache
-        self.chat = os.environ.get("DEALGRAPH_CHAT_MODEL", "gemma4:e4b")
-        self.embedding = os.environ.get("DEALGRAPH_EMBEDDING_MODEL", "embeddinggemma")
+        self.chat = os.environ.get("DEALGRAPH_CHAT_MODEL", "gemma4:e4b-it-qat")
+        self.embedding = os.environ.get("DEALGRAPH_EMBEDDING_MODEL", "embeddinggemma-2:270m")
         key = os.environ.get("DEALGRAPH_MODEL_KEY")
         self.http = httpx.Client(
             base_url=os.environ.get("DEALGRAPH_MODEL_URL", "http://localhost:11434/v1"),

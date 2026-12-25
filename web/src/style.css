@@ -520,8 +520,12 @@ td:nth-child(2) {
 .map g {
   cursor: pointer;
 }
-.map g.dim {
-  opacity: 0.3;
+.map g.dim :is(text, rect) {
+  stroke-opacity: 0.3;
+  fill-opacity: 0.35;
+}
+.map g.dim:not(.ours) rect {
+  fill-opacity: 1;
 }
 .map rect {
   fill: var(--paper);
@@ -574,6 +578,9 @@ td:nth-child(2) {
   }
   .viewer {
     margin-left: 0;
+  }
+  h1 {
+    margin-top: 0.75rem;
   }
   .thread li:nth-child(odd) {
     margin-left: 0.5rem;
