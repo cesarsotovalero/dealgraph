@@ -270,10 +270,11 @@ def bound(g: Graph):
 def ends_soon(g: Graph):
     closing = g.deal.closing
     limit = date(closing.year + 1, closing.month, min(closing.day, 28))
+    permits = {e.source.document for e in g.of("permit")}
     for c in g.contracts:
         ours = [i for i in c.parties if i in g.group]
         others = [i for i in c.parties if i not in g.group]
-        if c.ends and c.ends <= limit and ours and others:
+        if c.ends and c.ends <= limit and ours and others and c.document not in permits:
             line = next(
                 (
                     i

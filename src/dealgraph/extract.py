@@ -8,7 +8,7 @@ from pydantic import ValidationError, create_model
 from dealgraph.documents import Document
 from dealgraph.model import Model, ModelError
 from dealgraph.names import letters
-from dealgraph.ontology import CLAUSES, NAMES, RELATIONS, Form, Head, describe, fact, many
+from dealgraph.ontology import CLAUSES, NAMES, RELATIONS, Form, Head, Role, describe, fact, many
 
 HEAD = """You read documents of a company sale in Sweden. They are in Swedish or English. Fill in this form about the \
 start of a document:
@@ -49,6 +49,34 @@ READINGS = [
 # What a document about one company calls it without saying so first.
 COMPANY = ("bolaget", "company")
 
+# What a contract calls a party often says what the party is, also when the model does not.
+ROLES: dict[str, Role] = {
+    "kunden": "customer",
+    "customer": "customer",
+    "leverantören": "supplier",
+    "supplier": "supplier",
+    "hyresvärden": "landlord",
+    "landlord": "landlord",
+    "hyresgästen": "tenant",
+    "tenant": "tenant",
+    "långivaren": "lender",
+    "lender": "lender",
+    "låntagaren": "borrower",
+    "borrower": "borrower",
+    "beställaren": "client",
+    "client": "client",
+    "konsulten": "consultant",
+    "consultant": "consultant",
+    "licensgivaren": "licensor",
+    "licensor": "licensor",
+    "licenstagaren": "licensee",
+    "licensee": "licensee",
+    "arbetsgivaren": "employer",
+    "employer": "employer",
+    "arbetstagaren": "employee",
+    "employee": "employee",
+}
+
 
 @dataclass
 class Reading:
@@ -62,6 +90,9 @@ def read(model: Model, document: Document) -> Reading:
         reading = Reading(Head.model_validate(model.fill(Head, HEAD, document.text[:3000])))
     except ValidationError as e:
         raise ModelError(f"the model did not fill in the form about {document.path}") from e
+    for p in reading.head.parties:
+        if p.role == "other":
+            p.role = ROLES.get(_term(p.called or ""), "other")
     parties = "\n".join(f"- {p.name}" + (f', called "{p.called}"' if p.called else "") for p in reading.head.parties)
     for section in document.sections():
         text = f"Title: {reading.head.title}\nParties:\n{parties}\n\nDocument:\n{document.numbered(section)}"

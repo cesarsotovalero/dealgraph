@@ -134,7 +134,8 @@ class Security(Form):
 
 
 class Release(Form):
-    """A guarantee, a pledge, a claim or a change of control clause no longer applies."""
+    """A guarantee, a pledge, a claim or a change of control clause no longer applies. A dispute that is settled
+    (förlikning) is a release."""
 
     kind: Literal["release"]
     what: Literal["guarantee", "security", "change of control", "dispute"]
@@ -144,7 +145,7 @@ class Release(Form):
 
 
 class Dispute(Form):
-    """A claim, a lawsuit or an arbitration."""
+    """A claim, a lawsuit or an arbitration that is not settled."""
 
     kind: Literal["dispute"]
     claimant: str

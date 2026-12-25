@@ -10,6 +10,7 @@ import argparse
 import json
 import time
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -50,16 +51,11 @@ class Truth:
         return next((self.real[key(n)] for n in names if key(n) in self.real), g.name(i))
 
 
-def cited(g: Graph, steps: tuple[Step, ...], proof: list[list[str]]) -> tuple[int, int]:
-    """How many steps point to a document of the proof, and how many of these to the right line."""
-    count = right = 0
-    for step in steps:
-        sentences = [letters(text) for path, text in proof if path == step.source.document]
-        if sentences:
-            count += 1
-            quote = letters(g.quote(step.source))
-            right += any(s in quote or quote in s for s in sentences)
-    return count, right
+def cited(g: Graph, steps: Iterable[Step], proof: list[list[str]]) -> tuple[int, int]:
+    """How many sentences prove it, and to how many of them a step points."""
+    quotes = {(s.source.document, letters(g.quote(s.source))) for s in steps}
+    right = [any(path == p and (letters(text) in q or q in letters(text)) for p, q in quotes) for path, text in proof]
+    return len(proof), sum(right)
 
 
 def risks(room: str, g: Graph, truth: Truth) -> tuple[list[Check], list[dict]]:
@@ -69,7 +65,7 @@ def risks(room: str, g: Graph, truth: Truth) -> tuple[list[Check], list[dict]]:
         hits = [n for n, (f, names) in enumerate(found) if f.kind == p["kind"] and set(p["names"]) <= names]
         used.update(hits)
         steps = found[hits[0]][0].steps if hits else ()
-        counts = cited(g, steps, p["proof"])
+        counts = cited(g, steps, p["proof"] if hits else [])
         checks.append(Check(room, p["kind"], bool(hits), p["names"], [found[n][0].title for n in hits], *counts))
     false = [{"room": room, "kind": f.kind, "title": f.title} for n, (f, _) in enumerate(found) if n not in used]
     return checks, false
@@ -99,15 +95,15 @@ def merges(room: str, g: Graph, truth: Truth) -> dict:
 
 def judge(room: str, g: Graph, truth: Truth, question: dict, answer: Answer) -> Check:
     found = sorted({truth.name(r.name) for r in answer.results})
-    counts = [cited(g, r.steps, question["proof"]) for r in answer.results]
+    right = found == question["answers"]
+    steps = [s for r in answer.results for s in r.steps]
     return Check(
         room,
         question["kind"],
-        found == question["answers"],
+        right,
         question["answers"],
         found,
-        sum(c for c, _ in counts),
-        sum(r for _, r in counts),
+        *cited(g, steps, question["proof"] if right else []),
         question["hops"],
         question["language"],
     )
@@ -154,8 +150,8 @@ def main() -> None:
     table("Planted risks that were found", by(planted, "kind"))
     print(f"\nFalse alarms: {len(false)}", *(f"  {f['room']}: {f['title']}" for f in false), sep="\n")
     print("\nMissed:", *(f"  {c.room} {c.kind}: {c.expected}" for c in planted if not c.right), sep="\n")
-    right, cited = sum(c.cited_right for c in planted), sum(c.cited for c in planted)
-    print(f"\nRisks: {right} of {cited} citations are the right line")
+    right, total = sum(c.cited_right for c in planted), sum(c.cited for c in planted)
+    print(f"\nThe risks that were found cite {right} of the {total} sentences that prove them")
     print("\nNames", *names, sep="\n  ")
     if graph:
         table("Questions, DealGraph, by hops", by(graph, "hops"))

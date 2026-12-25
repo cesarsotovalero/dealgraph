@@ -16,7 +16,7 @@ from dealgraph.flags import ROLES, Step, disputes, effect, on_sale, owns, party,
 from dealgraph.graph import Graph, Source
 from dealgraph.model import Model
 from dealgraph.names import key, letters
-from dealgraph.ontology import Position
+from dealgraph.ontology import Guarantee, Position
 from dealgraph.passages import question
 
 type Start = Literal[
@@ -233,7 +233,9 @@ def _seat(_: Graph, n: dict[str, str], f: Position) -> str:
     return f"{n['person']} is {'chief executive' if f.role != 'board' else 'on the board'} of {n['company']}"
 
 
-_borgen = lambda _, n, f: f"{n['guarantor']} guarantees the debt of {n['debtor']} to {n['creditor']}{up_to(f.limit)}"  # noqa: E731
+def _answers_for(_: Graph, n: dict[str, str], f: Guarantee) -> str:
+    return f"{n['guarantor']} guarantees the debt of {n['debtor']} to {n['creditor']}{up_to(f.limit)}"
+
 
 LINKS: dict[str, Callable[[Graph, str], Iterable[tuple[str, Path]]]] = {
     "is owned by": _owners,
@@ -245,8 +247,8 @@ LINKS: dict[str, Callable[[Graph, str], Iterable[tuple[str, Path]]]] = {
     "has the supplier": _party("supplier"),
     "has the landlord": _party("landlord"),
     "has the lender": _lenders,
-    "guarantees the debt of": _facts("guarantee", "guarantor", "debtor", _borgen),
-    "has its debt guaranteed by": _facts("guarantee", "debtor", "guarantor", _borgen),
+    "guarantees the debt of": _facts("guarantee", "guarantor", "debtor", _answers_for),
+    "has its debt guaranteed by": _facts("guarantee", "debtor", "guarantor", _answers_for),
     "has pledged its shares to": _pledges,
     "is in a dispute with": _disputes,
     "when sold, gives rights to": _rights_or_default,
