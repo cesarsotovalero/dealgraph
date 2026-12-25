@@ -12,6 +12,7 @@ import numpy as np
 from pydantic import BaseModel, ValidationError
 
 from dealgraph.documents import Document
+from dealgraph.extract import stand_ins, term
 from dealgraph.flags import ROLES, Step, disputes, effect, on_sale, owns, party, up_to
 from dealgraph.graph import Graph, Source
 from dealgraph.model import Model
@@ -33,6 +34,8 @@ type Start = Literal[
     "consultants",
     "licensors",
     "holders of permits",
+    "those who may act if the company is sold",
+    "those who are paid if the company is sold",
     "not in the graph",
 ]
 
@@ -50,8 +53,6 @@ type Link = Literal[
     "has its debt guaranteed by",
     "has pledged its shares to",
     "is in a dispute with",
-    "when sold, gives rights to",
-    "when sold, pays",
 ]
 
 
@@ -76,7 +77,7 @@ only: Keep only the results that belong to this list, one of the lists for start
 Examples:
 "Who sits on the board of Alfa AB?" {{"start":"one name","name":"Alfa AB","links":["has on its board"],"only":null}}
 "Vilka kunder får lämna oss om bolaget byter ägare?" \
-{{"start":"companies of the group","name":null,"links":["when sold, gives rights to"],"only":"customers"}}
+{{"start":"customers","name":null,"links":[],"only":"those who may act if the company is sold"}}
 "Which landlord is owned by a member of the board?" \
 {{"start":"board and chief executive","name":null,"links":["owns"],"only":"landlords"}}
 "Vem äger bolaget som är leverantör till Beta AB?" \
@@ -109,11 +110,9 @@ type Path = tuple[Step, ...]
 
 def start(g: Graph, where: str, name: str | None = None) -> dict[str, Path]:
     """The ids in a list, each with what puts it there."""
-    if where == "one name":
-        found = _named(g, name or "")
+    if where in ("one name", "company for sale"):
+        found = _named(g, name) if name else g.target if where == "company for sale" else None
         return {found: ()} if found else {}
-    if where == "company for sale":
-        return {g.target: ()}
     if where == "companies of the group":
         return {i: tuple(owns(g, e) for e in edges) for i, edges in g.group.items()}
     if where == "companies outside the group":
@@ -122,6 +121,13 @@ def start(g: Graph, where: str, name: str | None = None) -> dict[str, Path]:
         return {e.ends["owner"]: (owns(g, e),) for e in g.owners.get(g.target, [])}
     if where == "board and chief executive":
         return {i: path for company in g.group for i, path in LINKS["has on its board"](g, company)}
+    if where == "those who may act if the company is sold":
+        return _may_act(g)
+    if where == "those who are paid if the company is sold":
+        return {
+            e.ends["person"]: (Step(f"{g.name(e.ends['person'])} gets {e.form.amount} on the sale", e.source),)
+            for e in g.of("sale bonus")
+        }
     if where == "holders of permits":
         return {
             e.ends["holder"]: (Step(f"{g.name(e.ends['holder'])} holds the permit for {e.form.permit}", e.source),)
@@ -138,6 +144,21 @@ def start(g: Graph, where: str, name: str | None = None) -> dict[str, Path]:
             if e.ends["borrower"] in g.group:
                 found.setdefault(e.ends["lender"], (_lends(g, e),))
     return found if role in ROLES else {}
+
+
+def _may_act(g: Graph) -> dict[str, Path]:
+    """Those with a clause about a new owner, and lenders who may act because one of these lenders does."""
+    clauses = list(on_sale(g))
+    found: dict[str, Path] = {
+        e.ends["other"]: (*(owns(g, o) for o in g.group[e.ends["company"]]), effect(g, e)) for e, _ in clauses
+    }
+    for e in g.of("cross default"):
+        lender = e.ends["lender"]
+        first = next((c for c, loan in clauses if loan and c.ends["other"] != lender), None)
+        if first and e.ends["borrower"] in g.group:
+            text = f"{g.name(lender)} may then call its loan to {g.name(e.ends['borrower'])} too"
+            found.setdefault(lender, (effect(g, first), Step(text, e.source)))
+    return found
 
 
 def _named(g: Graph, name: str) -> str | None:
@@ -169,7 +190,7 @@ def _facts(kind: str, here: str, there: str, say: Callable[..., str]) -> Callabl
 def _party(role: str) -> Callable:
     def follow(g: Graph, i: str) -> Iterable[tuple[str, Path]]:
         for other, contracts in g.counterparties(role).items():
-            if c := next((c for c in contracts if i in c.parties), None):
+            if other != i and (c := next((c for c in contracts if i in c.parties), None)):
                 yield other, (party(g, c, other),)
 
     return follow
@@ -206,29 +227,6 @@ def _disputes(g: Graph, i: str) -> Iterable[tuple[str, Path]]:
     return ((other, (step,)) for ours, other, step in disputes(g) if i in {ours, g.target})
 
 
-def _rights(g: Graph, i: str) -> Iterable[tuple[str, Path]]:
-    """A sale of the company for sale is also a sale of all companies below it."""
-    for e, _ in on_sale(g):
-        if i in (e.ends["company"], g.target):
-            yield e.ends["other"], (*(owns(g, o) for o in g.group[e.ends["company"]]), effect(g, e))
-
-
-def _rights_or_default(g: Graph, i: str) -> Iterable[tuple[str, Path]]:
-    """Also those who may act because the sale lets another lender act."""
-    calls = [e for e, loan in on_sale(g) if loan]
-    yield from _rights(g, i)
-    for e in g.of("cross default"):
-        first = next((c for c in calls if c.ends["other"] != e.ends["lender"]), None)
-        if first and e.ends["borrower"] in g.group and i in {e.ends["borrower"], g.target}:
-            text = f"{g.name(e.ends['lender'])} may then call its loan to {g.name(e.ends['borrower'])} too"
-            yield e.ends["lender"], (effect(g, first), Step(text, e.source))
-
-
-def _paid(g: Graph, _: str) -> Iterable[tuple[str, Path]]:
-    for e in g.of("sale bonus"):
-        yield e.ends["person"], (Step(f"{g.name(e.ends['person'])} gets {e.form.amount} on the sale", e.source),)
-
-
 def _seat(_: Graph, n: dict[str, str], f: Position) -> str:
     return f"{n['person']} is {'chief executive' if f.role != 'board' else 'on the board'} of {n['company']}"
 
@@ -251,8 +249,6 @@ LINKS: dict[str, Callable[[Graph, str], Iterable[tuple[str, Path]]]] = {
     "has its debt guaranteed by": _facts("guarantee", "debtor", "guarantor", _answers_for),
     "has pledged its shares to": _pledges,
     "is in a dispute with": _disputes,
-    "when sold, gives rights to": _rights_or_default,
-    "when sold, pays": _paid,
 }
 
 
@@ -330,8 +326,10 @@ def from_text(model: Model, g: Graph, passages: Passages, text: str) -> Answer:
             continue
         if t.line in range(len(lines)):
             source = lines[t.line]
-            if letters(t.answer) and letters(t.answer) in letters(g.documents[source.document][0].text):
-                results.setdefault(key(t.answer), Result(t.answer, (Step(g.quote(source), source),)))
+            document, reading = g.documents[source.document]
+            name = stand_ins(reading.head).get(term(t.answer), t.answer) if reading else t.answer
+            if letters(name) and letters(name) in letters(document.text):
+                results.setdefault(key(name), Result(name, (Step(g.quote(source), source),)))
     return Answer("text", list(results.values()))
 
 

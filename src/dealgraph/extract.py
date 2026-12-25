@@ -92,7 +92,7 @@ def read(model: Model, document: Document) -> Reading:
         raise ModelError(f"the model did not fill in the form about {document.path}") from e
     for p in reading.head.parties:
         if p.role == "other":
-            p.role = ROLES.get(_term(p.called or ""), "other")
+            p.role = ROLES.get(term(p.called or ""), "other")
     parties = "\n".join(f"- {p.name}" + (f', called "{p.called}"' if p.called else "") for p in reading.head.parties)
     for section in document.sections():
         text = f"Title: {reading.head.title}\nParties:\n{parties}\n\nDocument:\n{document.numbered(section)}"
@@ -109,19 +109,24 @@ def read(model: Model, document: Document) -> Reading:
     return reading
 
 
+def stand_ins(head: Head) -> dict[str, str]:
+    """The names behind words such as "Kunden" and "the Lender"."""
+    company = dict.fromkeys(COMPANY, head.parties[0].name) if len(head.parties) == 1 else {}
+    return company | {term(p.called): p.name for p in head.parties if p.called}
+
+
 def check(document: Document, head: Head, found: Form) -> tuple[Form, str | None]:
     """The fact with full names, and what is wrong with it if the document does not say it."""
     if found.line not in range(len(document.lines)):
         return found, "it points to no line"
     text = letters(document.text)
     parties = [p.name for p in head.parties]
-    called = dict.fromkeys(COMPANY, parties[0]) if len(parties) == 1 else {}
-    called |= {_term(p.called): p.name for p in head.parties if p.called}
+    called = stand_ins(head)
     names = {}
     for name in NAMES & found.model_fields_set:
         if value := getattr(found, name):
-            names[name] = called.get(_term(value), value)
-            if len(value) > 80 or _term(names[name]) in ("", *COMPANY) or letters(names[name]) not in text:
+            names[name] = called.get(term(value), value)
+            if len(value) > 80 or term(names[name]) in ("", *COMPANY) or letters(names[name]) not in text:
                 return found, f'"{value}" is not a name in the document'
     # The other party of a contract between two is one of the two.
     if len(parties) == 2 and names.get("company") in parties and names.get("other", parties[0]) not in parties:
@@ -129,5 +134,5 @@ def check(document: Document, head: Head, found: Form) -> tuple[Form, str | None
     return found.model_copy(update=names), None
 
 
-def _term(text: str) -> str:
+def term(text: str) -> str:
     return letters(text.lower().removeprefix("the "))

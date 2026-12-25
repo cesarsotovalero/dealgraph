@@ -10,9 +10,8 @@ test('the thread goes through every pin', () => {
 })
 
 test('a plan reads as a sentence', () => {
-  const links = ['when sold, gives rights to']
-  expect(words({ start: 'companies of the group', name: null, links, only: 'customers' })).toBe(
-    'Start at companies of the group, follow “when sold, gives rights to”, keep only customers.',
+  expect(words({ start: 'customers', name: null, links: ['is owned by'], only: 'board and chief executive' })).toBe(
+    'Start at customers, follow “is owned by”, keep only board and chief executive.',
   )
   expect(words({ start: 'one name', name: 'Alfa AB', links: ['owns'], only: null })).toBe('Start at Alfa AB, follow “owns”.')
 })
