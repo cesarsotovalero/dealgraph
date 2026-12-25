@@ -24,7 +24,9 @@ closing = 2027-03-31
 def room(papers, tmp_path) -> Room:
     """A room on the disk, where only the deal team may open the contract of Buyer AB."""
     clause = {"kind": "change of control", "company": "Target Works AB", "other": "Buyer AB"}
-    papers.add("3 Commercial/Contract with Buyer.txt", [("Buyer AB", "customer")], {**clause, "effect": "may end the contract"})
+    papers.add(
+        "3 Commercial/Contract with Buyer.txt", [("Buyer AB", "customer")], {**clause, "effect": "may end the contract"}
+    )
     folder = tmp_path / "room"
     folder.mkdir()
     (folder / "deal.toml").write_text(DEAL)

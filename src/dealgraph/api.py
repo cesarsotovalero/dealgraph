@@ -92,7 +92,7 @@ class Views:
 
     def find(self, viewer: int, document: str) -> tuple[Graph, Document]:
         g = self.graph(viewer)
-        return g, next(d for d, _ in g.documents.values() if d.id == document)
+        return g, {d.id: d for d, _ in g.documents.values()}[document]
 
     def document(self, viewer: int, document: str) -> dict[str, Any]:
         g, d = self.find(viewer, document)
@@ -238,8 +238,6 @@ def app(room: Room, web: Path) -> FastAPI:
     api.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]"])
 
     @api.exception_handler(KeyError)
-    @api.exception_handler(StopIteration)
-    @api.exception_handler(IndexError)
     def missing(*_: Any) -> Response:
         return Response("There is no such thing for this viewer.", 404)
 
