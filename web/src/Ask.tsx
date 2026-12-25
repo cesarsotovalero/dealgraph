@@ -87,7 +87,7 @@ function Examples(props: { questions: string[]; chosen?: string; onChoose: (ques
 
 /** The plan in words, so that a wrong reading of the question is easy to see. */
 export function words({ start, name, links, only }: NonNullable<Answer['plan']>): string {
-  const from = start === 'one name' ? name : start
+  const from = (['one name', 'company for sale'].includes(start) && name) || start
   return `Start at ${from}${links.map((l) => `, follow “${l}”`).join('')}${only ? `, keep only ${only}` : ''}.`
 }
 

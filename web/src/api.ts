@@ -66,7 +66,7 @@ export interface Names {
 export interface Answer {
   question: string
   way: 'graph' | 'text'
-  plan: { start: string; name: string | null; links: string[]; only: string | null } | null
+  plan: { asks: string; start: string; name: string | null; links: string[]; only: string | null } | null
   results: { name: string; steps: Step[] }[]
 }
 

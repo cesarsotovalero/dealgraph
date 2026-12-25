@@ -57,39 +57,57 @@ type Link = Literal[
 
 
 class Plan(BaseModel):
+    asks: str
+    only: Start | None
     start: Start
     name: str | None
     links: list[Link]
-    only: Start | None
 
 
 PLAN = f"""You translate a question about the sale of a company into a plan. A program runs the plan on a graph of \
 companies and people. You never answer the question yourself. The question is in Swedish or English.
 
+These are the lists: {", ".join(f'"{s}"' for s in get_args(Start.__value__))}.
+These are the links: {", ".join(f'"{s}"' for s in get_args(Link.__value__))}.
+
 A plan has:
-start: Where to start. One of: {", ".join(f'"{s}"' for s in get_args(Start.__value__))}. "The company" and "bolaget" \
-mean the company for sale.
-name: The name to start from, copied from the question, if start is "one name". Otherwise null.
-links: The links to follow one after the other, at most three. One of: \
-{", ".join(f'"{s}"' for s in get_args(Link.__value__))}.
-only: Keep only the results that belong to this list, one of the lists for start. Null to keep all.
+asks: What the question asks for, in a few English words
+only: The list that every answer belongs to. Null if the question does not say.
+start: The other list in the question, or "one name" if the question names a company or a person. "The company" and \
+"bolaget" mean the company for sale. "not in the graph" if no list and no link is about what the question asks for.
+name: That name, copied from the question. Otherwise null.
+links: The links from the start to the answer, one after the other, at most three. Empty if the question only asks who \
+is in both lists.
 
-Examples:
-"Who sits on the board of Alfa AB?" {{"start":"one name","name":"Alfa AB","links":["has on its board"],"only":null}}
-"Vilka kunder får lämna oss om bolaget byter ägare?" \
-{{"start":"customers","name":null,"links":[],"only":"those who may act if the company is sold"}}
-"Which landlord is owned by a member of the board?" \
-{{"start":"board and chief executive","name":null,"links":["owns"],"only":"landlords"}}
-"Vem äger bolaget som är leverantör till Beta AB?" \
-{{"start":"one name","name":"Beta AB","links":["has the supplier","is owned by"],"only":null}}
-"Which suppliers have the same owner?" \
-{{"start":"suppliers","name":null,"links":["has the same owner as"],"only":"suppliers"}}
-"För vilka utomstående har Gamma AB gått i borgen?" \
-{{"start":"one name","name":"Gamma AB","links":["guarantees the debt of"],"only":"companies outside the group"}}
-"What is the period of notice in the lease?" {{"start":"not in the graph","name":null,"links":[],"only":null}}
-"Vem reviderar bolaget?" {{"start":"not in the graph","name":null,"links":[],"only":null}}
+Answer in JSON without line breaks. Examples:
 
-Use "not in the graph" if no list and no link fits the question. Answer in JSON without line breaks."""
+"""
+
+PLAN += """Who sits on the board of Alfa AB?
+{"asks":"board members","only":null,"start":"one name","name":"Alfa AB","links":["has on its board"]}
+Vilka konsulter får lämna oss om bolaget byter ägare?
+{"asks":"consultants","only":"consultants","start":"those who may act if the company is sold","name":null,"links":[]}
+Which lenders are owned by the seller?
+{"asks":"lenders","only":"lenders","start":"owners of the company for sale","name":null,"links":["owns"]}
+Which consultant belongs to a director?
+{"asks":"consultants","only":"consultants","start":"board and chief executive","name":null,"links":["owns"]}
+Vem äger bolaget som är leverantör till Beta AB?
+{"asks":"owner","only":null,"start":"one name","name":"Beta AB","links":["has the supplier","is owned by"]}
+Which suppliers have the same owner?
+{"asks":"suppliers","only":"suppliers","start":"suppliers","name":null,"links":["has the same owner as"]}
+För vilka utomstående har Gamma AB gått i borgen?
+{"asks":"outsiders","only":"companies outside the group","start":"one name",\
+"name":"Gamma AB","links":["guarantees the debt of"]}
+Med vem tvistar Delta AB?
+{"asks":"opponent","only":null,"start":"one name","name":"Delta AB","links":["is in a dispute with"]}
+Which company of the group has a permit?
+{"asks":"company","only":"companies of the group","start":"holders of permits","name":null,"links":[]}
+What is the period of notice in the lease?
+{"asks":"period of notice","only":null,"start":"not in the graph","name":null,"links":[]}
+Vem reviderar bolaget?
+{"asks":"auditor","only":null,"start":"not in the graph","name":null,"links":[]}
+Which pension provider does the company use?
+{"asks":"pension provider","only":null,"start":"not in the graph","name":null,"links":[]}"""
 
 
 @dataclass(frozen=True)
@@ -190,7 +208,10 @@ def _facts(kind: str, here: str, there: str, say: Callable[..., str]) -> Callabl
 def _party(role: str) -> Callable:
     def follow(g: Graph, i: str) -> Iterable[tuple[str, Path]]:
         for other, contracts in g.counterparties(role).items():
-            if other != i and (c := next((c for c in contracts if i in c.parties), None)):
+            # The contracts of the company for sale are those of its group. A lender also "has the lender" itself,
+            # because small models like to say twice that they look for lenders.
+            mine = set(g.group) if i == g.target else {i}
+            if c := next((c for c in contracts if mine & c.parties.keys()), None):
                 yield other, (party(g, c, other),)
 
     return follow
