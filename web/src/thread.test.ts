@@ -10,10 +10,10 @@ test('the thread goes through every pin', () => {
 })
 
 test('a plan reads as a sentence', () => {
-  expect(words({ start: 'customers', name: null, links: ['is owned by'], only: 'board and chief executive' })).toBe(
+  expect(words({ chain: '', start: 'customers', name: null, links: ['is owned by'], only: 'board and chief executive' })).toBe(
     'Start at customers, follow “is owned by”, keep only board and chief executive.',
   )
-  expect(words({ start: 'one name', name: 'Alfa AB', links: ['owns'], only: null })).toBe('Start at Alfa AB, follow “owns”.')
+  expect(words({ chain: '', start: 'one name', name: 'Alfa AB', links: ['owns'], only: null })).toBe('Start at Alfa AB, follow “owns”.')
 })
 
 test('the map is the same each time, inside its frame, and no name covers another', () => {

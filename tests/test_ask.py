@@ -34,7 +34,7 @@ def deal(papers):
 
 def answers(graph, start: str, *links: str, name: str | None = None, only: str | None = None) -> dict[str, int]:
     """The names, each with the number of its steps."""
-    plan = Plan.model_validate({"asks": "", "only": only, "start": start, "name": name, "links": links})
+    plan = Plan.model_validate({"chain": "", "only": only, "start": start, "name": name, "links": links})
     return {r.name: len(r.steps) for r in run(graph, plan)}
 
 
@@ -61,7 +61,7 @@ def passages(papers) -> Passages:
 def test_a_question_that_the_graph_can_not_answer_goes_to_the_text(deal):
     deal.add("9/policy", text="The instruments are calibrated every six months.")
     seen = passages(deal)
-    outside = {"asks": "", "only": None, "start": "not in the graph", "name": None, "links": []}
+    outside = {"chain": "", "only": None, "start": "not in the graph", "name": None, "links": []}
     # The second is not in the documents, and the third points to no line.
     told = [{"line": i, "answer": a} for i, a in [(0, "every six months"), (0, "every nine months"), (999, "six")]]
     answer = ask(Scripted(outside, {"answers": told}), deal.graph(), seen, "How often are they calibrated?")

@@ -57,11 +57,11 @@ type Link = Literal[
 
 
 class Plan(BaseModel):
-    asks: str
-    only: Start | None
+    chain: str
     start: Start
     name: str | None
     links: list[Link]
+    only: Start | None
 
 
 PLAN = f"""You translate a question about the sale of a company into a plan. A program runs the plan on a graph of \
@@ -71,43 +71,51 @@ These are the lists: {", ".join(f'"{s}"' for s in get_args(Start.__value__))}.
 These are the links: {", ".join(f'"{s}"' for s in get_args(Link.__value__))}.
 
 A plan has:
-asks: What the question asks for, in a few English words
-only: The list that every answer belongs to. Null if the question does not say.
-start: The other list in the question, or "one name" if the question names a company or a person. "The company" and \
-"bolaget" mean the company for sale. "not in the graph" if no list and no link is about what the question asks for.
+chain: How to get from the start to the answer, in the words of the lists and links. If no list and no link is about \
+what the question asks for, say so.
+start: The first list of the chain, or "one name" if the question names a company or a person. "The company" and \
+"bolaget" mean the company for sale. "not in the graph" if the chain says so.
 name: That name, copied from the question. Otherwise null.
-links: The links from the start to the answer, one after the other, at most three. Empty if the question only asks who \
-is in both lists.
+links: The links of the chain, one after the other, at most three. Empty if the question only asks who is in two lists.
+only: The list after "of these". Otherwise null.
 
 Answer in JSON without line breaks. Examples:
 
 """
 
 PLAN += """Who sits on the board of Alfa AB?
-{"asks":"board members","only":null,"start":"one name","name":"Alfa AB","links":["has on its board"]}
+{"chain":"Alfa AB has on its board somebody",\
+"start":"one name","name":"Alfa AB","links":["has on its board"],"only":null}
 Vilka konsulter får lämna oss om bolaget byter ägare?
-{"asks":"consultants","only":"consultants","start":"those who may act if the company is sold","name":null,"links":[]}
-Which lenders are owned by the seller?
-{"asks":"lenders","only":"lenders","start":"owners of the company for sale","name":null,"links":["owns"]}
-Which consultant belongs to a director?
-{"asks":"consultants","only":"consultants","start":"board and chief executive","name":null,"links":["owns"]}
+{"chain":"those who may act if the company is sold, of these the consultants",\
+"start":"those who may act if the company is sold","name":null,"links":[],"only":"consultants"}
+Which lender belongs to a director?
+{"chain":"board and chief executive owns somebody, of these the lenders",\
+"start":"board and chief executive","name":null,"links":["owns"],"only":"lenders"}
+Which supplier belongs to the seller?
+{"chain":"owners of the company for sale owns somebody, of these the suppliers",\
+"start":"owners of the company for sale","name":null,"links":["owns"],"only":"suppliers"}
 Vem äger bolaget som är leverantör till Beta AB?
-{"asks":"owner","only":null,"start":"one name","name":"Beta AB","links":["has the supplier","is owned by"]}
+{"chain":"Beta AB has the supplier somebody, who is owned by somebody",\
+"start":"one name","name":"Beta AB","links":["has the supplier","is owned by"],"only":null}
 Which suppliers have the same owner?
-{"asks":"suppliers","only":"suppliers","start":"suppliers","name":null,"links":["has the same owner as"]}
+{"chain":"suppliers has the same owner as somebody, of these the suppliers",\
+"start":"suppliers","name":null,"links":["has the same owner as"],"only":"suppliers"}
 För vilka utomstående har Gamma AB gått i borgen?
-{"asks":"outsiders","only":"companies outside the group","start":"one name",\
-"name":"Gamma AB","links":["guarantees the debt of"]}
+{"chain":"Gamma AB guarantees the debt of somebody, of these the companies outside the group",\
+"start":"one name","name":"Gamma AB","links":["guarantees the debt of"],"only":"companies outside the group"}
 Med vem tvistar Delta AB?
-{"asks":"opponent","only":null,"start":"one name","name":"Delta AB","links":["is in a dispute with"]}
+{"chain":"Delta AB is in a dispute with somebody",\
+"start":"one name","name":"Delta AB","links":["is in a dispute with"],"only":null}
 Which company of the group has a permit?
-{"asks":"company","only":"companies of the group","start":"holders of permits","name":null,"links":[]}
-What is the period of notice in the lease?
-{"asks":"period of notice","only":null,"start":"not in the graph","name":null,"links":[]}
+{"chain":"holders of permits, of these the companies of the group",\
+"start":"holders of permits","name":null,"links":[],"only":"companies of the group"}
+Hur lång är uppsägningstiden i hyresavtalet?
+{"chain":"nothing here is about periods of notice","start":"not in the graph","name":null,"links":[],"only":null}
 Vem reviderar bolaget?
-{"asks":"auditor","only":null,"start":"not in the graph","name":null,"links":[]}
-Which pension provider does the company use?
-{"asks":"pension provider","only":null,"start":"not in the graph","name":null,"links":[]}"""
+{"chain":"nothing here is about auditors","start":"not in the graph","name":null,"links":[],"only":null}
+Which pension provider do we use?
+{"chain":"nothing here is about pensions","start":"not in the graph","name":null,"links":[],"only":null}"""
 
 
 @dataclass(frozen=True)
