@@ -1,0 +1,806 @@
+{
+ "target": "Tallmora Holding AB",
+ "companies": {
+  "Tallmora Holding AB": "551934-8105",
+  "Tallmora Mätteknik AB": "551937-3285",
+  "Tallmora Service AB": "551913-9629",
+  "Tallmora Kalibrering AB": "551942-2686",
+  "Granvik Invest AB": "551937-1230",
+  "Granvik Marin AB": "551947-1352",
+  "Granvik Fastigheter AB": "551974-3149",
+  "Västerholma Energi AB": "551985-9986",
+  "Gisselbo Livsmedel AB": "551943-9987",
+  "Rimbolund Kemi AB": "551963-3555",
+  "Vintrosa Läkemedel AB": "551926-6745",
+  "Grimsnäs Pappersbruk AB": "551955-8778",
+  "Furunda Stål AB": "551994-3392",
+  "Sandhagen Kemi AB": "551976-8625",
+  "Ramsvik Stål AB": "551974-3479",
+  "Sjöryda Energi AB": "551978-1453",
+  "Sjöryda Energi i Umeå AB": "551975-3783",
+  "Dalkarlsbo Komponenter AB": "551966-3602",
+  "Hedlunda Elektronik AB": "551987-2393",
+  "Tjärnvik Komponenter AB": "551929-7575",
+  "Alviksta Elektronik AB": "551928-8582",
+  "Ytterhed Kredit AB": "551989-7481",
+  "Mossebo Finans AB": "551925-2422",
+  "Tornbygda Finans AB": "551917-6449",
+  "Björkvreten Kredit AB": "551997-8109",
+  "Rönnfors Lokaler AB": "551923-3927",
+  "Bäckahult Konsult AB": "551917-8833",
+  "Fagerlida Systemutveckling AB": "551934-4260",
+  "Älghult Programvara AB": "551915-7365",
+  "Eklövsta Bygg AB": "551974-2968",
+  "Svanhalla Industrier AB": "551958-2380"
+ },
+ "also written": {
+  "Rimblound Kemi AB": "Rimbolund Kemi AB",
+  "Ekeberga Teknik AB": "Grimsnäs Pappersbruk AB"
+ },
+ "people": [
+  "Erik Tegnér",
+  "Helena Hedvall",
+  "Johan Fjällberg",
+  "Mikael Malmsten",
+  "Nils Wikander",
+  "Sofia Åkerlind",
+  "Stefan Norling"
+ ],
+ "planted": [
+  {
+   "kind": "loan can be called",
+   "names": [
+    "Ytterhed Kredit AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.1 Kreditavtal Ytterhed Kredit AB.pdf",
+     "Om Granvik Invest AB upphör att direkt eller indirekt äga mer än 50 procent av aktierna i Tallmora Holding har Ytterhed Kredit rätt att med 30 dagars varsel kräva återbetalning av hela lånet jämte upplupen ränta."
+    ]
+   ]
+  },
+  {
+   "kind": "loan falls with another",
+   "names": [
+    "Mossebo Finans AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.1 Kreditavtal Ytterhed Kredit AB.pdf",
+     "Om Granvik Invest AB upphör att direkt eller indirekt äga mer än 50 procent av aktierna i Tallmora Holding har Ytterhed Kredit rätt att med 30 dagars varsel kräva återbetalning av hela lånet jämte upplupen ränta."
+    ],
+    [
+     "2 Finance/2.2 Loan agreement Mossebo Finans AB.pdf",
+     "Mossebo Finans may declare the loan due for immediate payment if any financial indebtedness of Tallmora Mätteknik or its group companies is declared due before its stated maturity."
+    ],
+    [
+     "2 Finance/2.3 Borgensförbindelse.docx",
+     "Till säkerhet för Tallmora Mätteknik ABs rätta fullgörande av samtliga förpliktelser enligt kreditavtalet går Tallmora Service AB härmed i borgen såsom för egen skuld gentemot Mossebo Finans AB, dock högst med ett belopp om 55 miljoner kronor."
+    ],
+    [
+     "2 Finance/2.4 Pledge agreement.docx",
+     "Tallmora Mätteknik AB pledges floating charge certificates in its business of SEK 55,000,000 to Mossebo Finans AB."
+    ]
+   ]
+  },
+  {
+   "kind": "guarantee for an outsider",
+   "names": [
+    "Tallmora Service AB",
+    "Granvik Marin AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.5 Borgensåtagande.pdf",
+     "Till säkerhet för Granvik Marin ABs rätta fullgörande av samtliga förpliktelser enligt kreditavtalet går Tallmora Service AB härmed i borgen såsom för egen skuld gentemot Tornbygda Finans AB, dock högst med ett belopp om 18 miljoner kronor."
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Marin AB"
+    ]
+   ]
+  },
+  {
+   "kind": "pledged twice",
+   "names": [
+    "Tallmora Service AB",
+    "Tornbygda Finans AB",
+    "Björkvreten Kredit AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.6 Pantsättning av aktier.pdf",
+     "Till säkerhet för sina förpliktelser pantsätter Tallmora Holding AB härmed samtliga aktier i Tallmora Service AB till Tornbygda Finans AB."
+    ],
+    [
+     "2 Finance/2.7 Pantsättning av aktier.pdf",
+     "Till säkerhet för sina förpliktelser pantsätter Tallmora Holding AB härmed samtliga aktier i Tallmora Service AB till Björkvreten Kredit AB."
+    ]
+   ]
+  },
+  {
+   "kind": "contract ends on the sale",
+   "names": [
+    "Grimsnäs Pappersbruk AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.2 Avtal om kalibrering och underhåll Ekeberga Teknik AB.pdf",
+     "Kunden får säga upp avtalet till omedelbart upphörande om det bestämmande inflytandet över Leverantören förändras."
+    ]
+   ]
+  },
+  {
+   "kind": "contract ends on the sale",
+   "names": [
+    "Ramsvik Stål AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.3 Avtal om kalibrering och underhåll Ramsvik Stål AB.docx",
+     "Kunden får säga upp avtalet till omedelbart upphörande om det bestämmande inflytandet över Leverantören förändras."
+    ]
+   ]
+  },
+  {
+   "kind": "contract ends on the sale",
+   "names": [
+    "Gisselbo Livsmedel AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.4 Ramavtal om mätutrustning och service Gisselbo Livsmedel AB.docx",
+     "Om mer än hälften av aktierna eller rösterna i Leverantören, direkt eller indirekt, övergår till en ny ägare har Kunden rätt att säga upp avtalet med tre månaders uppsägningstid."
+    ]
+   ]
+  },
+  {
+   "kind": "bound to one party",
+   "names": [
+    "Västerholma Energi AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.9 Supply and service agreement Västerholma Energi AB.pdf",
+     "The Supplier and its affiliates shall not supply competing products to any customer other than the Customer in the Nordic countries."
+    ]
+   ]
+  },
+  {
+   "kind": "ends soon",
+   "names": [
+    "Furunda Stål AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.10 Ramavtal om mätutrustning och service Furunda Stål AB.docx",
+     "28 december 2027"
+    ]
+   ]
+  },
+  {
+   "kind": "bound to one party",
+   "names": [
+    "Dalkarlsbo Komponenter AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.11 Inköpsavtal avseende komponenter Dalkarlsbo Komponenter AB.pdf",
+     "Köparen ska köpa hela sitt behov av komponenter från Säljaren under avtalstiden."
+    ]
+   ]
+  },
+  {
+   "kind": "deal with an insider",
+   "names": [
+    "Hedlunda Elektronik AB",
+    "Stefan Norling"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.12 Leverantörsavtal Hedlunda Elektronik AB.pdf",
+     "Hedlunda Elektronik AB"
+    ],
+    [
+     "3 Commercial/3.13 Kreditupplysning Hedlunda Elektronik AB.docx",
+     "Bolaget ägs till 75 procent av Stefan Norling."
+    ],
+    [
+     "1 Corporate/1.3 Registreringsbevis.pdf",
+     "Styrelseledamot: Stefan Norling"
+    ]
+   ]
+  },
+  {
+   "kind": "customers with one owner",
+   "names": [
+    "Svanhalla Industrier AB",
+    "Västerholma Energi AB",
+    "Gisselbo Livsmedel AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.16 Kreditupplysning Västerholma Energi AB.pdf",
+     "Bolaget ägs till 100 procent av Svanhalla Industrier AB."
+    ],
+    [
+     "3 Commercial/3.17 Kreditupplysning Gisselbo Livsmedel AB.docx",
+     "Bolaget ägs till 100 procent av Svanhalla Industrier AB."
+    ]
+   ]
+  },
+  {
+   "kind": "deal with an insider",
+   "names": [
+    "Granvik Fastigheter AB",
+    "Johan Fjällberg"
+   ],
+   "proof": [
+    [
+     "4 Property/4.1 Hyreskontrakt för lokal Granvik Fastigheter AB.docx",
+     "Granvik Fastigheter AB"
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Fastigheter AB"
+    ],
+    [
+     "1 Corporate/1.3 Registreringsbevis.pdf",
+     "Styrelseordförande: Johan Fjällberg"
+    ]
+   ]
+  },
+  {
+   "kind": "ends soon",
+   "names": [
+    "Rönnfors Lokaler AB"
+   ],
+   "proof": [
+    [
+     "4 Property/4.2 Hyreskontrakt för lokal Rönnfors Lokaler AB.pdf",
+     "30 juli 2027"
+    ]
+   ]
+  },
+  {
+   "kind": "paid on the sale",
+   "names": [
+    "Sofia Åkerlind"
+   ],
+   "proof": [
+    [
+     "5 People/5.1 Brev till Sofia Åkerlind.pdf",
+     "Om samtliga aktier i Tallmora Holding AB säljs har Sofia Åkerlind rätt till en engångsersättning om 2 000 000 kronor från Tallmora Mätteknik AB, att betalas vid tillträdet."
+    ]
+   ]
+  },
+  {
+   "kind": "paid on the sale",
+   "names": [
+    "Nils Wikander"
+   ],
+   "proof": [
+    [
+     "5 People/5.2 Brev till Nils Wikander.pdf",
+     "Om samtliga aktier i Tallmora Holding AB säljs har Nils Wikander rätt till en engångsersättning om 4 MSEK från Tallmora Mätteknik AB, att betalas vid tillträdet."
+    ]
+   ]
+  },
+  {
+   "kind": "rights held by others",
+   "names": [
+    "Bäckahult Konsult AB"
+   ],
+   "proof": [
+    [
+     "6 Intellectual property/6.1 Consultancy agreement Bäckahult Konsult AB.docx",
+     "Copyright and all other rights in the control software TallView belong to Bäckahult Konsult, and Tallmora Mätteknik receives a non-exclusive right to use the results in its business."
+    ]
+   ]
+  },
+  {
+   "kind": "contract ends on the sale",
+   "names": [
+    "Älghult Programvara AB"
+   ],
+   "proof": [
+    [
+     "6 Intellectual property/6.3 Licensavtal för programvara Älghult Programvara AB.docx",
+     "Om mer än hälften av aktierna eller rösterna i Licenstagaren, direkt eller indirekt, övergår till en ny ägare har Licensgivaren rätt att säga upp avtalet med tre månaders uppsägningstid."
+    ]
+   ]
+  },
+  {
+   "kind": "permit held by an outsider",
+   "names": [
+    "Granvik Marin AB"
+   ],
+   "proof": [
+    [
+     "7 Permits/7.1 Beslut om tillstånd.pdf",
+     "Länsstyrelsen i Dalarna lämnar Granvik Marin AB tillstånd till hantering av kvicksilverhaltigt avfall. Tillståndet gäller till och med den 31 december 2030."
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Marin AB"
+    ]
+   ]
+  },
+  {
+   "kind": "ends soon",
+   "names": [
+    "Tallmora Kalibrering AB"
+   ],
+   "proof": [
+    [
+     "7 Permits/7.3 Permit decision.pdf",
+     "Länsstyrelsen i Dalarna grants Tallmora Kalibrering AB a permit for work with ionising radiation. The permit is valid until 30 June 2027."
+    ]
+   ]
+  },
+  {
+   "kind": "dispute that was not disclosed",
+   "names": [
+    "Rimbolund Kemi AB"
+   ],
+   "proof": [
+    [
+     "8 Disputes/8.1 Kravbrev.pdf",
+     "Rimbolund Kemi AB har den 11 maj 2026 väckt talan mot Tallmora Mätteknik AB vid tingsrätten och kräver skadestånd med 16 miljoner kronor på grund av fel i levererad utrustning."
+    ],
+    [
+     "8 Disputes/8.2 Disclosures of the seller.docx",
+     "Neither Tallmora Holding AB nor any of its subsidiaries is party to any dispute, lawsuit or arbitration."
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "kind": "lender_may_call",
+   "hops": 2,
+   "language": "sv",
+   "text": "Vilken långivare kan kräva tillbaka sitt lån om bolaget säljs?",
+   "answers": [
+    "Mossebo Finans AB",
+    "Ytterhed Kredit AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.1 Kreditavtal Ytterhed Kredit AB.pdf",
+     "Om Granvik Invest AB upphör att direkt eller indirekt äga mer än 50 procent av aktierna i Tallmora Holding har Ytterhed Kredit rätt att med 30 dagars varsel kräva återbetalning av hela lånet jämte upplupen ränta."
+    ],
+    [
+     "2 Finance/2.2 Loan agreement Mossebo Finans AB.pdf",
+     "Mossebo Finans may declare the loan due for immediate payment if any financial indebtedness of Tallmora Mätteknik or its group companies is declared due before its stated maturity."
+    ]
+   ]
+  },
+  {
+   "kind": "lender_may_call",
+   "hops": 2,
+   "language": "en",
+   "text": "Which lender can demand repayment if the company is sold?",
+   "answers": [
+    "Mossebo Finans AB",
+    "Ytterhed Kredit AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.1 Kreditavtal Ytterhed Kredit AB.pdf",
+     "Om Granvik Invest AB upphör att direkt eller indirekt äga mer än 50 procent av aktierna i Tallmora Holding har Ytterhed Kredit rätt att med 30 dagars varsel kräva återbetalning av hela lånet jämte upplupen ränta."
+    ],
+    [
+     "2 Finance/2.2 Loan agreement Mossebo Finans AB.pdf",
+     "Mossebo Finans may declare the loan due for immediate payment if any financial indebtedness of Tallmora Mätteknik or its group companies is declared due before its stated maturity."
+    ]
+   ]
+  },
+  {
+   "kind": "guaranteed_outside",
+   "hops": 2,
+   "language": "sv",
+   "text": "Vilket bolag utanför koncernen har Tallmora Service AB gått i borgen för?",
+   "answers": [
+    "Granvik Marin AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.5 Borgensåtagande.pdf",
+     "Till säkerhet för Granvik Marin ABs rätta fullgörande av samtliga förpliktelser enligt kreditavtalet går Tallmora Service AB härmed i borgen såsom för egen skuld gentemot Tornbygda Finans AB, dock högst med ett belopp om 18 miljoner kronor."
+    ]
+   ]
+  },
+  {
+   "kind": "guaranteed_outside",
+   "hops": 2,
+   "language": "en",
+   "text": "For which company outside the group has Tallmora Service AB given a guarantee?",
+   "answers": [
+    "Granvik Marin AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.5 Borgensåtagande.pdf",
+     "Till säkerhet för Granvik Marin ABs rätta fullgörande av samtliga förpliktelser enligt kreditavtalet går Tallmora Service AB härmed i borgen såsom för egen skuld gentemot Tornbygda Finans AB, dock högst med ett belopp om 18 miljoner kronor."
+    ]
+   ]
+  },
+  {
+   "kind": "owner_of_guaranteed",
+   "hops": 3,
+   "language": "sv",
+   "text": "Vem äger det bolag utanför koncernen som Tallmora Service AB har gått i borgen för?",
+   "answers": [
+    "Granvik Invest AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.5 Borgensåtagande.pdf",
+     "Till säkerhet för Granvik Marin ABs rätta fullgörande av samtliga förpliktelser enligt kreditavtalet går Tallmora Service AB härmed i borgen såsom för egen skuld gentemot Tornbygda Finans AB, dock högst med ett belopp om 18 miljoner kronor."
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Marin AB"
+    ]
+   ]
+  },
+  {
+   "kind": "owner_of_guaranteed",
+   "hops": 3,
+   "language": "en",
+   "text": "Who owns the company outside the group whose debts Tallmora Service AB has guaranteed?",
+   "answers": [
+    "Granvik Invest AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.5 Borgensåtagande.pdf",
+     "Till säkerhet för Granvik Marin ABs rätta fullgörande av samtliga förpliktelser enligt kreditavtalet går Tallmora Service AB härmed i borgen såsom för egen skuld gentemot Tornbygda Finans AB, dock högst med ett belopp om 18 miljoner kronor."
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Marin AB"
+    ]
+   ]
+  },
+  {
+   "kind": "pledged_to",
+   "hops": 1,
+   "language": "sv",
+   "text": "Till vem är aktierna i Tallmora Service AB pantsatta?",
+   "answers": [
+    "Björkvreten Kredit AB",
+    "Tornbygda Finans AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.6 Pantsättning av aktier.pdf",
+     "Till säkerhet för sina förpliktelser pantsätter Tallmora Holding AB härmed samtliga aktier i Tallmora Service AB till Tornbygda Finans AB."
+    ],
+    [
+     "2 Finance/2.7 Pantsättning av aktier.pdf",
+     "Till säkerhet för sina förpliktelser pantsätter Tallmora Holding AB härmed samtliga aktier i Tallmora Service AB till Björkvreten Kredit AB."
+    ]
+   ]
+  },
+  {
+   "kind": "pledged_to",
+   "hops": 1,
+   "language": "en",
+   "text": "To whom are the shares in Tallmora Service AB pledged?",
+   "answers": [
+    "Björkvreten Kredit AB",
+    "Tornbygda Finans AB"
+   ],
+   "proof": [
+    [
+     "2 Finance/2.6 Pantsättning av aktier.pdf",
+     "Till säkerhet för sina förpliktelser pantsätter Tallmora Holding AB härmed samtliga aktier i Tallmora Service AB till Tornbygda Finans AB."
+    ],
+    [
+     "2 Finance/2.7 Pantsättning av aktier.pdf",
+     "Till säkerhet för sina förpliktelser pantsätter Tallmora Holding AB härmed samtliga aktier i Tallmora Service AB till Björkvreten Kredit AB."
+    ]
+   ]
+  },
+  {
+   "kind": "customers_may_leave",
+   "hops": 2,
+   "language": "sv",
+   "text": "Vilka kunder får säga upp sina avtal om bolaget säljs?",
+   "answers": [
+    "Gisselbo Livsmedel AB",
+    "Grimsnäs Pappersbruk AB",
+    "Ramsvik Stål AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.2 Avtal om kalibrering och underhåll Ekeberga Teknik AB.pdf",
+     "Kunden får säga upp avtalet till omedelbart upphörande om det bestämmande inflytandet över Leverantören förändras."
+    ],
+    [
+     "3 Commercial/3.3 Avtal om kalibrering och underhåll Ramsvik Stål AB.docx",
+     "Kunden får säga upp avtalet till omedelbart upphörande om det bestämmande inflytandet över Leverantören förändras."
+    ],
+    [
+     "3 Commercial/3.4 Ramavtal om mätutrustning och service Gisselbo Livsmedel AB.docx",
+     "Om mer än hälften av aktierna eller rösterna i Leverantören, direkt eller indirekt, övergår till en ny ägare har Kunden rätt att säga upp avtalet med tre månaders uppsägningstid."
+    ]
+   ]
+  },
+  {
+   "kind": "customers_may_leave",
+   "hops": 2,
+   "language": "en",
+   "text": "Which customers may end their contract if the company is sold?",
+   "answers": [
+    "Gisselbo Livsmedel AB",
+    "Grimsnäs Pappersbruk AB",
+    "Ramsvik Stål AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.2 Avtal om kalibrering och underhåll Ekeberga Teknik AB.pdf",
+     "Kunden får säga upp avtalet till omedelbart upphörande om det bestämmande inflytandet över Leverantören förändras."
+    ],
+    [
+     "3 Commercial/3.3 Avtal om kalibrering och underhåll Ramsvik Stål AB.docx",
+     "Kunden får säga upp avtalet till omedelbart upphörande om det bestämmande inflytandet över Leverantören förändras."
+    ],
+    [
+     "3 Commercial/3.4 Ramavtal om mätutrustning och service Gisselbo Livsmedel AB.docx",
+     "Om mer än hälften av aktierna eller rösterna i Leverantören, direkt eller indirekt, övergår till en ny ägare har Kunden rätt att säga upp avtalet med tre månaders uppsägningstid."
+    ]
+   ]
+  },
+  {
+   "kind": "supplier_of_board_member",
+   "hops": 3,
+   "language": "sv",
+   "text": "Vilken leverantör ägs av någon i styrelsen?",
+   "answers": [
+    "Hedlunda Elektronik AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.12 Leverantörsavtal Hedlunda Elektronik AB.pdf",
+     "Hedlunda Elektronik AB"
+    ],
+    [
+     "3 Commercial/3.13 Kreditupplysning Hedlunda Elektronik AB.docx",
+     "Bolaget ägs till 75 procent av Stefan Norling."
+    ],
+    [
+     "1 Corporate/1.3 Registreringsbevis.pdf",
+     "Styrelseledamot: Stefan Norling"
+    ]
+   ]
+  },
+  {
+   "kind": "supplier_of_board_member",
+   "hops": 3,
+   "language": "en",
+   "text": "Which supplier is owned by a member of the board?",
+   "answers": [
+    "Hedlunda Elektronik AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.12 Leverantörsavtal Hedlunda Elektronik AB.pdf",
+     "Hedlunda Elektronik AB"
+    ],
+    [
+     "3 Commercial/3.13 Kreditupplysning Hedlunda Elektronik AB.docx",
+     "Bolaget ägs till 75 procent av Stefan Norling."
+    ],
+    [
+     "1 Corporate/1.3 Registreringsbevis.pdf",
+     "Styrelseledamot: Stefan Norling"
+    ]
+   ]
+  },
+  {
+   "kind": "customers_with_one_owner",
+   "hops": 3,
+   "language": "sv",
+   "text": "Vilka kunder har samma ägare?",
+   "answers": [
+    "Gisselbo Livsmedel AB",
+    "Västerholma Energi AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.16 Kreditupplysning Västerholma Energi AB.pdf",
+     "Bolaget ägs till 100 procent av Svanhalla Industrier AB."
+    ],
+    [
+     "3 Commercial/3.17 Kreditupplysning Gisselbo Livsmedel AB.docx",
+     "Bolaget ägs till 100 procent av Svanhalla Industrier AB."
+    ]
+   ]
+  },
+  {
+   "kind": "customers_with_one_owner",
+   "hops": 3,
+   "language": "en",
+   "text": "Which customers belong to the same owner?",
+   "answers": [
+    "Gisselbo Livsmedel AB",
+    "Västerholma Energi AB"
+   ],
+   "proof": [
+    [
+     "3 Commercial/3.16 Kreditupplysning Västerholma Energi AB.pdf",
+     "Bolaget ägs till 100 procent av Svanhalla Industrier AB."
+    ],
+    [
+     "3 Commercial/3.17 Kreditupplysning Gisselbo Livsmedel AB.docx",
+     "Bolaget ägs till 100 procent av Svanhalla Industrier AB."
+    ]
+   ]
+  },
+  {
+   "kind": "owner_of_landlord",
+   "hops": 2,
+   "language": "sv",
+   "text": "Vem äger bolaget som hyr ut lokalerna till Tallmora Mätteknik AB?",
+   "answers": [
+    "Granvik Invest AB"
+   ],
+   "proof": [
+    [
+     "4 Property/4.1 Hyreskontrakt för lokal Granvik Fastigheter AB.docx",
+     "Granvik Fastigheter AB"
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Fastigheter AB"
+    ]
+   ]
+  },
+  {
+   "kind": "owner_of_landlord",
+   "hops": 2,
+   "language": "en",
+   "text": "Who owns the company that is the landlord of Tallmora Mätteknik AB?",
+   "answers": [
+    "Granvik Invest AB"
+   ],
+   "proof": [
+    [
+     "4 Property/4.1 Hyreskontrakt för lokal Granvik Fastigheter AB.docx",
+     "Granvik Fastigheter AB"
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Fastigheter AB"
+    ]
+   ]
+  },
+  {
+   "kind": "paid_on_sale",
+   "hops": 1,
+   "language": "sv",
+   "text": "Vilka personer får betalt om bolaget säljs?",
+   "answers": [
+    "Nils Wikander",
+    "Sofia Åkerlind"
+   ],
+   "proof": [
+    [
+     "5 People/5.1 Brev till Sofia Åkerlind.pdf",
+     "Om samtliga aktier i Tallmora Holding AB säljs har Sofia Åkerlind rätt till en engångsersättning om 2 000 000 kronor från Tallmora Mätteknik AB, att betalas vid tillträdet."
+    ],
+    [
+     "5 People/5.2 Brev till Nils Wikander.pdf",
+     "Om samtliga aktier i Tallmora Holding AB säljs har Nils Wikander rätt till en engångsersättning om 4 MSEK från Tallmora Mätteknik AB, att betalas vid tillträdet."
+    ]
+   ]
+  },
+  {
+   "kind": "paid_on_sale",
+   "hops": 1,
+   "language": "en",
+   "text": "Who gets a payment if the company is sold?",
+   "answers": [
+    "Nils Wikander",
+    "Sofia Åkerlind"
+   ],
+   "proof": [
+    [
+     "5 People/5.1 Brev till Sofia Åkerlind.pdf",
+     "Om samtliga aktier i Tallmora Holding AB säljs har Sofia Åkerlind rätt till en engångsersättning om 2 000 000 kronor från Tallmora Mätteknik AB, att betalas vid tillträdet."
+    ],
+    [
+     "5 People/5.2 Brev till Nils Wikander.pdf",
+     "Om samtliga aktier i Tallmora Holding AB säljs har Nils Wikander rätt till en engångsersättning om 4 MSEK från Tallmora Mätteknik AB, att betalas vid tillträdet."
+    ]
+   ]
+  },
+  {
+   "kind": "permit_outside",
+   "hops": 2,
+   "language": "sv",
+   "text": "Vilket bolag utanför koncernen har ett tillstånd som verksamheten behöver?",
+   "answers": [
+    "Granvik Marin AB"
+   ],
+   "proof": [
+    [
+     "7 Permits/7.1 Beslut om tillstånd.pdf",
+     "Länsstyrelsen i Dalarna lämnar Granvik Marin AB tillstånd till hantering av kvicksilverhaltigt avfall. Tillståndet gäller till och med den 31 december 2030."
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Marin AB"
+    ]
+   ]
+  },
+  {
+   "kind": "permit_outside",
+   "hops": 2,
+   "language": "en",
+   "text": "Which company outside the group holds a permit?",
+   "answers": [
+    "Granvik Marin AB"
+   ],
+   "proof": [
+    [
+     "7 Permits/7.1 Beslut om tillstånd.pdf",
+     "Länsstyrelsen i Dalarna lämnar Granvik Marin AB tillstånd till hantering av kvicksilverhaltigt avfall. Tillståndet gäller till och med den 31 december 2030."
+    ],
+    [
+     "1 Corporate/1.4 Uppgifter om säljaren.pdf",
+     "Granvik Marin AB"
+    ]
+   ]
+  },
+  {
+   "kind": "opponent",
+   "hops": 1,
+   "language": "sv",
+   "text": "Vem kräver skadestånd av Tallmora Mätteknik AB?",
+   "answers": [
+    "Rimbolund Kemi AB"
+   ],
+   "proof": [
+    [
+     "8 Disputes/8.1 Kravbrev.pdf",
+     "Rimbolund Kemi AB har den 11 maj 2026 väckt talan mot Tallmora Mätteknik AB vid tingsrätten och kräver skadestånd med 16 miljoner kronor på grund av fel i levererad utrustning."
+    ]
+   ]
+  },
+  {
+   "kind": "opponent",
+   "hops": 1,
+   "language": "en",
+   "text": "Who claims damages from Tallmora Mätteknik AB?",
+   "answers": [
+    "Rimbolund Kemi AB"
+   ],
+   "proof": [
+    [
+     "8 Disputes/8.1 Kravbrev.pdf",
+     "Rimbolund Kemi AB har den 11 maj 2026 väckt talan mot Tallmora Mätteknik AB vid tingsrätten och kräver skadestånd med 16 miljoner kronor på grund av fel i levererad utrustning."
+    ]
+   ]
+  },
+  {
+   "kind": "not_in_the_room",
+   "hops": 1,
+   "language": "sv",
+   "text": "Vem är koncernens revisor?",
+   "answers": [],
+   "proof": []
+  },
+  {
+   "kind": "not_in_the_room",
+   "hops": 1,
+   "language": "en",
+   "text": "Which insurance broker does the group use?",
+   "answers": [],
+   "proof": []
+  }
+ ]
+}

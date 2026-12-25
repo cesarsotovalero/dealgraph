@@ -8,6 +8,7 @@ __pycache__
 /data
 /site
 node_modules
-/web/dist
+/src/dealgraph/web
 *.tsbuildinfo
 .DS_Store
+*.db-journal

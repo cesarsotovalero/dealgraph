@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src
+!example
+!web
+web/node_modules
+src/dealgraph/web
+**/__pycache__

@@ -1,0 +1,581 @@
+/* A data room is a cabinet of folders. The page is one of them, the documents lie on it, and the red thread ties them. */
+:root {
+  color-scheme: light dark;
+  --folder: light-dark(#e6c987, #2b2519);
+  --flap: light-dark(#f1dcab, #3a3222);
+  --edge: light-dark(#b8954a, #6a5a38);
+  --paper: light-dark(#ffffff, #1b1811);
+  --ink: light-dark(#231c10, #f3ead6);
+  --quiet: light-dark(#5a4a29, #c4b48f);
+  --thread: light-dark(#c4122f, #ff5d6c);
+  --thread-text: light-dark(#a00d25, #ff8c96);
+  --marker: #ffe04d;
+  font: 400 1.0625rem/1.5 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  background: var(--folder);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.bar,
+main,
+footer {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+main {
+  min-height: 80vh;
+  padding-bottom: 4rem;
+}
+footer {
+  padding-block: 1rem 3rem;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-block: 1.1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+}
+.bar nav a {
+  color: var(--quiet);
+  text-decoration: none;
+  padding-block: 0.25rem;
+  border-bottom: 3px solid transparent;
+}
+.bar nav a.active {
+  color: var(--ink);
+  border-color: var(--thread);
+}
+.viewer {
+  margin-left: auto;
+  font-size: 0.95rem;
+}
+
+h1 {
+  margin: 2rem 0 1.25rem;
+  max-width: 26em;
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.7rem);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 0 0 0.5rem;
+  max-width: 30em;
+  font-size: 1.4rem;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h3 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+p {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+a {
+  color: var(--thread-text);
+  text-underline-offset: 0.15em;
+}
+.quiet,
+small {
+  color: var(--quiet);
+}
+small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+q {
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  quotes: '“' '”';
+}
+.problem {
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border-left: 5px solid var(--thread);
+}
+:focus-visible {
+  outline: 3px solid var(--thread);
+  outline-offset: 2px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+input:not([type='checkbox']),
+select {
+  padding: 0.35rem 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+}
+input[type='checkbox'] {
+  accent-color: var(--thread);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+button {
+  padding: 0.45rem 0.95rem;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  cursor: pointer;
+}
+button.main {
+  background: var(--thread);
+  border-color: var(--thread);
+  color: light-dark(#fff, #2a0309);
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Folders with tabs */
+.folder {
+  background: var(--flap);
+  border: 1px solid var(--edge);
+  border-radius: 0 4px 4px 4px;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+.folder + .folder {
+  margin-top: 1.25rem;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.tabs button {
+  padding: 0.5rem 1.1rem 0.6rem;
+  margin-bottom: -1px;
+  background: color-mix(in oklab, var(--flap) 45%, var(--folder));
+  border-radius: 8px 8px 0 0;
+}
+.tabs button[aria-pressed='true'] {
+  background: var(--flap);
+  border-bottom-color: var(--flap);
+  font-weight: 680;
+}
+.tabs span {
+  color: var(--quiet);
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(16rem, 23rem) minmax(0, 1fr);
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.list,
+.examples,
+.pairs,
+.ties,
+.folders ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li + li {
+  border-top: 1px solid var(--edge);
+}
+.list button {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: none;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 0;
+  text-align: left;
+  line-height: 1.35;
+}
+.list button:hover {
+  background: color-mix(in oklab, var(--paper) 50%, transparent);
+}
+.list button[aria-pressed='true'] {
+  background: var(--paper);
+  border-left-color: var(--thread);
+  font-weight: 620;
+}
+
+/* The red thread */
+.thread {
+  position: relative;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.4rem;
+  max-width: 46rem;
+}
+.thread > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+  pointer-events: none;
+}
+.thread path {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.thread li {
+  position: relative;
+}
+.thread li:nth-child(odd) {
+  margin-left: 1.6rem;
+}
+.pin {
+  position: absolute;
+  z-index: 2;
+  left: 0.85rem;
+  top: 1.15rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--thread);
+  box-shadow: inset 0 0 0 3.5px var(--paper), 0 0 0 2.5px var(--thread);
+}
+.slip {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1.2rem 0.9rem 2.6rem;
+  background: var(--paper);
+  border: 0;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px light-dark(#5a441866, #0009);
+  text-align: left;
+}
+.slip strong {
+  display: block;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.slip q {
+  display: block;
+  margin-block: 0.35rem 0.45rem;
+  line-height: 1.5;
+}
+.slip:hover small {
+  color: var(--thread-text);
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thread path {
+    animation: pull 0.7s ease-out;
+  }
+  @keyframes pull {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+}
+
+/* A document beside the page */
+.beside {
+  width: min(47rem, 100vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  background: var(--folder);
+  color: var(--ink);
+  border: 0;
+  border-left: 1px solid var(--edge);
+}
+.beside::backdrop {
+  background: #0006;
+}
+.beside header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--flap);
+  border-bottom: 1px solid var(--edge);
+}
+.beside h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.15rem;
+}
+.sheet {
+  position: relative;
+  margin: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1px 4px #0004;
+}
+.sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sheet mark {
+  position: absolute;
+  background: var(--marker);
+  mix-blend-mode: multiply;
+}
+.sheet.word {
+  padding: clamp(1.25rem, 6vw, 4rem);
+  color: #1a1a1a;
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+}
+.sheet.word mark {
+  position: static;
+  color: inherit;
+  mix-blend-mode: normal;
+}
+.document .sheet:first-child {
+  margin-top: 0;
+}
+.fact {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--edge);
+}
+.fact h3 {
+  margin: 0;
+}
+.fact h3::first-letter {
+  text-transform: uppercase;
+}
+.fact dl {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.95rem;
+}
+.fact dl div {
+  display: flex;
+  gap: 0.6rem;
+}
+.fact dt {
+  flex: 0 0 6.2rem;
+  color: var(--quiet);
+}
+.fact dd {
+  margin: 0;
+}
+
+/* Questions */
+.ask {
+  display: flex;
+  gap: 0.6rem;
+}
+.ask input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1.15rem;
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.1rem 1.75rem;
+}
+.examples button {
+  background: none;
+  text-align: left;
+}
+.examples button[aria-pressed='true'] {
+  background: var(--paper);
+  border-color: var(--thread);
+}
+
+/* Documents and names */
+.folders {
+  columns: 23rem;
+  column-gap: 1.25rem;
+}
+.folders .folder {
+  break-inside: avoid;
+  margin: 0 0 1.25rem;
+  padding: 1.1rem 1.3rem;
+}
+.folders h2 {
+  font-size: 1.15rem;
+}
+.folders li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.3rem;
+  line-height: 1.35;
+}
+.folders small {
+  flex: none;
+}
+.back {
+  margin: 1rem 0 0;
+}
+.back + h1 {
+  margin-top: 0.5rem;
+}
+.pairs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--edge);
+}
+.pairs li div {
+  flex: 1 1 20rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.55rem 1rem 0.55rem 0;
+  border-top: 1px solid var(--edge);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  border-top: 0;
+  color: var(--quiet);
+  font-weight: 500;
+}
+td:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The map */
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.3rem;
+  margin-bottom: 1rem;
+}
+.kinds label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.map-frame {
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  margin-bottom: 1.25rem;
+}
+.map {
+  display: block;
+  width: 100%;
+  min-width: 56rem;
+}
+.map line {
+  stroke: var(--edge);
+  stroke-width: 1.6;
+}
+.map line.lit {
+  stroke: var(--thread);
+  stroke-width: 3;
+}
+.map line.dim {
+  opacity: 0.25;
+}
+.map g {
+  cursor: pointer;
+}
+.map g.dim {
+  opacity: 0.3;
+}
+.map rect {
+  fill: var(--paper);
+  stroke: var(--edge);
+  stroke-width: 1.4;
+}
+.map text {
+  fill: var(--ink);
+  font-size: 13.5px;
+  font-weight: 520;
+}
+.map .ours rect {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.map .ours text {
+  fill: var(--paper);
+}
+.map g[aria-pressed='true'] rect {
+  stroke: var(--thread);
+  stroke-width: 3.5;
+}
+.map g:focus-visible {
+  outline: none;
+}
+.map g:focus-visible rect {
+  stroke: var(--thread);
+  stroke-width: 3.5;
+}
+.ties button {
+  width: 100%;
+  padding: 0.6rem 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  text-align: left;
+}
+.ties button:hover small {
+  color: var(--thread-text);
+  text-decoration: underline;
+}
+
+@media (max-width: 52rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .document > div {
+    order: -1;
+  }
+  .viewer {
+    margin-left: 0;
+  }
+  .thread li:nth-child(odd) {
+    margin-left: 0.5rem;
+  }
+}

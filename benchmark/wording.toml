@@ -1,0 +1,362 @@
+# The sentences that plant a risk in a generated contract, and those that only look like one.
+#
+# "dev" is for the example room and for writing the instructions of the model. "test" is for the measured rooms only.
+# Never move a sentence from "test" to "dev", and never read a failure in a test room to change the instructions.
+#
+# {we} is the company that is for sale or one of its subsidiaries, {they} is the other party.
+
+[contract_ends.sv]
+dev = [
+  "Om mer än hälften av aktierna eller rösterna i {we}, direkt eller indirekt, övergår till en ny ägare har {they} rätt att säga upp avtalet med tre månaders uppsägningstid.",
+  "{they} får säga upp avtalet till omedelbart upphörande om det bestämmande inflytandet över {we} förändras.",
+  "Vid en väsentlig förändring av ägarförhållandena hos {we} krävs {they}s skriftliga godkännande för att avtalet ska fortsätta att gälla.",
+]
+test = [
+  "Skulle {we} genom aktieförsäljning, fusion eller på annat sätt komma under någon annans kontroll, äger {they} rätt att frånträda avtalet inom sextio dagar från det att {they} fått kännedom om förändringen.",
+  "Byter {we} ägare kan {they} häva avtalet utan ersättningsskyldighet.",
+  "{they} har rätt att i förtid avsluta samarbetet om en utomstående förvärvar aktiemajoriteten i {we}.",
+  "Kontrollen över {we} får inte övergå till tredje man utan att {they} dessförinnan har lämnat sitt skriftliga samtycke.",
+  "Att nuvarande huvudägare inte längre innehar mer än 50 procent av kapitalet i {we} utgör grund för uppsägning från {they}s sida.",
+]
+
+[contract_ends.en]
+dev = [
+  "If any person other than the current owners acquires control of {we}, {they} may terminate this agreement by giving 60 days' notice.",
+  "{they} may terminate this agreement with immediate effect upon a change of control of {we}.",
+]
+test = [
+  "Should more than fifty per cent of the shares or voting rights in {we} be transferred, whether directly or through a parent company, {they} is entitled to bring this agreement to an end.",
+  "{we} shall not undergo a change in its ultimate ownership without the prior written consent of {they}.",
+  "This agreement relies on the present ownership of {we}, and {they} may withdraw from it within 90 days after that ownership has passed to someone else.",
+]
+
+# The sale changes nothing.
+[no_effect.sv]
+dev = ["Ändrade ägarförhållanden hos {we} påverkar inte avtalets giltighet och ger inte {they} rätt att säga upp det."]
+test = [
+  "En försäljning av aktierna i {we} utgör inte en överlåtelse av avtalet och medför inte någon uppsägningsrätt för {they}.",
+  "Avtalet gäller oförändrat även om {we} får en ny ägare.",
+]
+
+[no_effect.en]
+dev = ["A change of control of {we} does not affect this agreement."]
+test = [
+  "For the avoidance of doubt, a sale of the shares in {we} is not an assignment and gives {they} no right to terminate.",
+]
+
+# Only the contract itself may not be handed over. A sale of the shares does not do that.
+[assignment.sv]
+dev = ["Ingen av parterna får överlåta avtalet utan den andra partens skriftliga samtycke."]
+test = [
+  "Part äger inte rätt att helt eller delvis överlåta sina rättigheter eller skyldigheter enligt avtalet utan motpartens medgivande.",
+  "Avtalet är personligt för parterna och får inte sättas över på annan.",
+]
+
+[assignment.en]
+dev = ["Neither party may assign this agreement without the written consent of the other party."]
+test = ["The rights and obligations under this agreement may not be transferred to a third party unless both parties agree in writing."]
+
+# The other party gets a new owner, not the company for sale.
+[their_owner.sv]
+dev = ["Om {they} får en ny majoritetsägare har {we} rätt att säga upp avtalet med tre månaders uppsägningstid."]
+test = ["Kommer {they} att ägas av en konkurrent till {we}, får {we} frånträda avtalet med omedelbar verkan."]
+
+[their_owner.en]
+dev = ["{we} may terminate this agreement if {they} undergoes a change of control."]
+test = ["If the majority of the shares in {they} passes to a competitor of {we}, {we} may end this agreement at once."]
+
+[loan_called.sv]
+dev = [
+  "Om {seller} upphör att direkt eller indirekt äga mer än 50 procent av aktierna i {we} har {they} rätt att med 30 dagars varsel kräva återbetalning av hela lånet jämte upplupen ränta.",
+]
+test = [
+  "Lånet förfaller till omedelbar betalning på {they}s begäran om kontrollen över {we} övergår till någon annan än {seller}.",
+  "{they} äger säga upp krediten till förtida betalning för det fall {we} byter huvudägare.",
+]
+
+[loan_called.en]
+dev = [
+  "If {seller} ceases to own, directly or indirectly, more than 50 per cent of the shares of {we}, {they} may by 30 days' notice require repayment of the loan with accrued interest.",
+]
+test = [
+  "Upon a change of control of {we}, {they} may cancel the facility and declare all outstanding amounts immediately due and payable.",
+  "The loan shall be prepaid in full at the request of {they} if {seller} no longer controls {we}.",
+]
+
+[cross_default.sv]
+dev = [
+  "{they} får säga upp krediten till omedelbar betalning om {we} eller annat bolag i koncernen inte i rätt tid fullgör sina förpliktelser enligt annat låneavtal, eller om ett sådant lån förfaller i förtid.",
+]
+test = [
+  "Krediten kan sägas upp i förtid om någon annan finansiell skuld hos {we} eller dess koncernbolag förklaras förfallen till betalning före avtalad förfallodag.",
+  "En uppsägningsgrund föreligger även när annan långivare till {we} eller bolag i samma koncern har rätt att kräva förtida återbetalning.",
+]
+
+[cross_default.en]
+dev = [
+  "{they} may declare the loan due for immediate payment if any financial indebtedness of {we} or its group companies is declared due before its stated maturity.",
+]
+test = [
+  "It is an event of default if any other lender to {we} or to a company in its group becomes entitled to demand early repayment.",
+]
+
+[guarantee.sv]
+dev = [
+  "Till säkerhet för {debtor}s rätta fullgörande av samtliga förpliktelser enligt kreditavtalet går {guarantor} härmed i borgen såsom för egen skuld gentemot {creditor}, dock högst med ett belopp om {amount}.",
+]
+test = [
+  "{guarantor} ikläder sig härigenom proprieborgen intill {amount} för allt vad {debtor} nu eller framdeles kan bli skyldigt {creditor}.",
+  "Undertecknad, {guarantor}, garanterar såsom för egen skuld att {debtor} betalar sina skulder till {creditor} i rätt tid, upp till {amount}.",
+]
+
+[guarantee.en]
+dev = [
+  "{guarantor} irrevocably guarantees to {creditor} the due payment of all amounts owed by {debtor} under the loan agreement, up to a maximum of {amount}.",
+]
+test = [
+  "{guarantor} undertakes, as for its own debt, to pay {creditor} on first demand any sum up to {amount} that {debtor} fails to pay when due.",
+]
+
+[release_guarantee.sv]
+dev = ["{creditor} bekräftar härmed att {guarantor}s borgensåtagande för {debtor}s skulder har upphört och att banken inte har några krav på grund av det."]
+test = [
+  "Vi har idag makulerat borgensförbindelsen i original, och {guarantor} är därmed fritt från allt ansvar för {debtor}s skulder till {creditor}.",
+]
+
+[release_guarantee.en]
+dev = ["{creditor} hereby releases {guarantor} from its guarantee for the debts of {debtor}."]
+test = ["We confirm that the guarantee given by {guarantor} to {creditor} for {debtor} has been discharged and is of no further effect."]
+
+[pledge_shares.sv]
+dev = ["Till säkerhet för sina förpliktelser pantsätter {pledgor} härmed samtliga aktier i {company} till {creditor}."]
+test = [
+  "{pledgor} överlämnar såsom pant till {creditor} alla aktier i dotterbolaget {company}, jämte därå belöpande utdelning.",
+]
+
+[pledge_shares.en]
+dev = ["As security for its obligations {pledgor} pledges all shares in {company} to {creditor}."]
+test = ["{pledgor} hereby grants {creditor} a first ranking pledge over the entire share capital of {company}."]
+
+[pledge_floating.sv]
+dev = ["{pledgor} upplåter panträtt i företagsinteckningar om {amount} i bolagets verksamhet till {creditor}."]
+test = ["Såsom säkerhet överlämnas till {creditor} företagsinteckningsbrev om sammanlagt {amount}, uttagna i {pledgor}s egendom."]
+
+[pledge_floating.en]
+dev = ["{pledgor} pledges floating charge certificates in its business of {amount} to {creditor}."]
+test = ["Floating charge certificates totalling {amount} over the assets of {pledgor} are delivered to {creditor} as security."]
+
+[release_security.sv]
+dev = ["{creditor} bekräftar att lånet har återbetalats och att panten i aktierna i {company}, som ställts av {pledgor}, har släppts."]
+test = ["Då skulden är slutbetald återställs härmed panten, bestående av aktierna i {company}, till {pledgor}, och {creditor} gör inte längre gällande någon rätt till den."]
+
+[release_security.en]
+dev = ["{creditor} confirms that the loan has been repaid and that its pledge over the shares in {company}, granted by {pledgor}, is released."]
+test = ["All amounts having been paid, {creditor} returns the share certificates of {company} to {pledgor} and gives up its pledge."]
+
+# An amendment takes the clause about new owners away.
+[release_clause.sv]
+dev = ["Parterna är överens om att bestämmelsen om ägarförändring i {we} utgår ur avtalet, och {they} har inte längre rätt att säga upp avtalet på den grunden."]
+test = ["Från och med idag stryks {they}s uppsägningsrätt vid byte av ägare till {we}."]
+
+[release_clause.en]
+dev = ["The parties agree to delete the clause on change of control of {we}, and {they} no longer has the right to terminate on that ground."]
+test = ["With effect from today, {they} waives its right to end the agreement if {we} gets a new owner, and that provision is removed."]
+
+[owner_is_person.sv]
+dev = ["Bolaget ägs till {percent} procent av {person}."]
+test = ["Samtliga uppgifter om ägande: {person} innehar {percent} procent av aktierna och rösterna i bolaget."]
+
+[owner_is_person.en]
+dev = ["{person} owns {percent} per cent of the shares in the company."]
+test = ["The register of beneficial owners shows {person} with {percent} per cent of the shares and votes."]
+
+[dispute.sv]
+dev = ["{claimant} har den {date} väckt talan mot {respondent} vid tingsrätten och kräver skadestånd med {amount} på grund av fel i levererad utrustning."]
+test = [
+  "Vi företräder {claimant} och framställer härmed krav mot {respondent} på betalning av {amount} för den skada som ett driftstopp har orsakat vår huvudman.",
+  "{claimant} har påkallat skiljeförfarande mot {respondent} och yrkar ersättning med {amount}.",
+]
+
+[dispute.en]
+dev = ["On {date} {claimant} filed a lawsuit against {respondent} claiming damages of {amount} for defective equipment."]
+test = ["We act for {claimant}, which claims {amount} from {respondent} for losses caused by late and faulty deliveries."]
+
+# The dispute is over.
+[settled.sv]
+dev = ["Tvisten mellan {claimant} och {respondent} är slutligt reglerad genom förlikning, och parterna har inte längre några krav på varandra."]
+test = ["Sedan {respondent} har betalat enligt förlikningsavtalet har {claimant} återkallat sin talan, och målet har skrivits av."]
+
+[settled.en]
+dev = ["The dispute between {claimant} and {respondent} has been finally settled and neither party has any claim against the other."]
+test = ["{claimant} has withdrawn its action against {respondent} following a settlement that has been paid in full."]
+
+[no_disputes.sv]
+dev = ["{company} och dess dotterbolag är inte part i någon tvist, rättegång eller skiljeförfarande, och såvitt säljaren känner till är inget sådant att vänta."]
+test = ["Säljaren upplyser att det inte pågår några rättsliga förfaranden mot {company} eller dess dotterbolag och att inga krav har framställts."]
+
+[no_disputes.en]
+dev = ["Neither {company} nor any of its subsidiaries is party to any dispute, lawsuit or arbitration."]
+test = ["The seller states that there is no pending or threatened litigation against {company} or its subsidiaries."]
+
+[permit.sv]
+dev = ["{authority} lämnar {holder} tillstånd till {permit}. Tillståndet gäller till och med den {until}."]
+test = [
+  "Med stöd av miljöbalken beviljar {authority} {holder} tillstånd till {permit}. Beslutet gäller till och med den {until}.",
+]
+
+[permit.en]
+dev = ["{authority} grants {holder} a permit for {permit}. The permit is valid until {until}."]
+test = ["By this decision {authority} allows {holder} to carry out {permit}. The decision expires on {until}."]
+
+[rights_stay.sv]
+dev = ["Upphovsrätten och samtliga övriga rättigheter till {asset} tillkommer {they}, och {we} får en icke-exklusiv rätt att använda resultatet i sin verksamhet."]
+test = ["{they} behåller äganderätten till {asset}. {we} ges endast en begränsad nyttjanderätt så länge avtalet gäller."]
+
+[rights_stay.en]
+dev = ["Copyright and all other rights in {asset} belong to {they}, and {we} receives a non-exclusive right to use the results in its business."]
+test = ["{they} retains title to {asset}. {we} is granted a limited right of use for as long as this agreement is in force."]
+
+[rights_ours.sv]
+dev = ["Samtliga rättigheter till {asset} övergår till {we} i den takt som arbetet utförs, utan särskild ersättning."]
+test = ["{we} blir ensam ägare till {asset} och till allt annat som {they} tar fram inom uppdraget."]
+
+[rights_ours.en]
+dev = ["All rights in {asset} pass to {we} as the work is done, without further payment."]
+test = ["{we} becomes the sole owner of {asset} and of everything else that {they} creates under this agreement."]
+
+[restriction.sv]
+dev = [
+  "{we} och bolag inom samma koncern förbinder sig att inte sälja konkurrerande produkter till någon annan än {they} inom Norden.",
+  "{we} ska köpa hela sitt behov av komponenter från {they} under avtalstiden.",
+]
+test = [
+  "{we}, inklusive varje bolag som direkt eller indirekt kontrollerar {we}, får inte bedriva verksamhet som konkurrerar med {they} under avtalstiden och två år därefter.",
+  "{we} garanterar att {they} alltid får lägst lika lågt pris som {we}s övriga kunder.",
+  "{we} får inte anlita någon annan leverantör än {they} för de varor som avtalet omfattar.",
+]
+
+[restriction.en]
+dev = [
+  "{we} and its affiliates shall not supply competing products to any customer other than {they} in the Nordic countries.",
+]
+test = [
+  "During the term {we} shall purchase the products exclusively from {they}.",
+  "{we} warrants that the prices offered to {they} are at all times no less favourable than those offered to any other customer.",
+  "Neither {we} nor any company that controls it may engage in a business that competes with {they} until two years after the end of this agreement.",
+]
+
+# The other party is bound, not the company for sale.
+[their_restriction.sv]
+dev = ["{they} ska köpa hela sitt behov av mätutrustning från {we} under avtalstiden."]
+test = ["{they} förbinder sig att under avtalstiden inte anlita någon annan än {we} för motsvarande tjänster."]
+
+[their_restriction.en]
+dev = ["{they} shall buy all of its measuring equipment from {we} during the term."]
+test = ["During the term {they} may not engage anyone but {we} for the same services."]
+
+[sale_bonus.sv]
+dev = ["Om samtliga aktier i {target} säljs har {person} rätt till en engångsersättning om {amount} från {payer}, att betalas vid tillträdet."]
+test = [
+  "{payer} ska betala {person} en transaktionsbonus om {amount} när en försäljning av {target} har fullbordats.",
+  "Vid ägarskifte i {target} utgår ett extra vederlag till {person} om {amount}, som betalas av {payer}.",
+]
+
+[sale_bonus.en]
+dev = ["If all shares in {target} are sold, {person} is entitled to a one-off payment of {amount} from {payer} at closing."]
+test = ["{payer} shall pay {person} a transaction bonus of {amount} upon completion of a sale of {target}."]
+
+# A yearly bonus has nothing to do with a sale.
+[yearly_bonus.sv]
+dev = ["{person} har rätt till en årlig rörlig ersättning om högst {amount} beroende på bolagets rörelseresultat."]
+test = ["Utöver den fasta lönen kan {person} få en bonus på upp till {amount} per år om budgeten uppnås."]
+
+[yearly_bonus.en]
+dev = ["{person} is entitled to a yearly variable salary of up to {amount} depending on the operating profit."]
+test = ["In addition to the fixed salary {person} may receive an annual bonus of up to {amount} if the budget is met."]
+
+# Clauses that every contract has. They state no fact.
+[filler]
+sv = [
+  ["Sekretess", "Parterna förbinder sig att under avtalstiden och tre år därefter inte lämna ut konfidentiell information till tredje man. Sekretessen gäller inte uppgifter som är allmänt kända eller som en part är skyldig att lämna ut enligt lag."],
+  ["Ansvar", "{they} och {we} ansvarar för skada som orsakas genom vårdslöshet. Ansvaret omfattar inte indirekt skada, såsom utebliven vinst, och är begränsat till den årliga ersättningen enligt avtalet."],
+  ["Force majeure", "Part är befriad från påföljd för underlåtenhet att fullgöra en förpliktelse om underlåtenheten beror på omständighet utanför partens kontroll, såsom krig, myndighetsåtgärd, arbetskonflikt eller avbrott i allmän kommunikation."],
+  ["Ändringar", "Ändringar av och tillägg till avtalet ska vara skriftliga och undertecknade av båda parter för att vara bindande."],
+  ["Betalning", "Fakturor betalas inom trettio dagar från fakturadatum. Vid försenad betalning utgår dröjsmålsränta enligt räntelagen."],
+  ["Meddelanden", "Meddelanden enligt avtalet ska skickas med rekommenderat brev eller e-post till den adress som parten senast har uppgett."],
+  ["Försäkring", "{we} ska hålla sedvanlig ansvarsförsäkring under avtalstiden och på begäran visa upp ett bevis om att försäkringen gäller."],
+  ["Hållbarhet", "Parterna ska följa tillämplig miljölagstiftning och arbeta för att minska utsläppen från transporter."],
+  ["Personuppgifter", "Behandling av personuppgifter sker i enlighet med dataskyddsförordningen. Vid behov ingår parterna ett särskilt personuppgiftsbiträdesavtal."],
+  ["Kvalitet", "Arbetet ska utföras fackmässigt och enligt gällande branschstandard. Brister ska anmälas inom skälig tid efter att de har upptäckts."],
+]
+en = [
+  ["Confidentiality", "Each party shall keep confidential information secret during the term and for three years after it. This does not apply to information that is publicly known or that a party must disclose by law."],
+  ["Liability", "Neither party is liable for indirect loss such as loss of profit. The total liability of each party is limited to the yearly fees under this agreement."],
+  ["Force majeure", "A party is relieved from liability for a failure to perform that is caused by circumstances beyond its control, such as war, acts of authorities, labour conflicts or interruptions in public communications."],
+  ["Amendments", "Amendments to this agreement must be made in writing and signed by both parties."],
+  ["Payment", "Invoices are payable within thirty days from the date of the invoice. Interest on late payments is charged under the Swedish Interest Act."],
+  ["Notices", "Notices under this agreement shall be sent by registered mail or e-mail to the address last given by the party."],
+  ["Insurance", "{we} shall maintain customary liability insurance during the term and provide proof of it upon request."],
+  ["Data protection", "The parties process personal data in accordance with the General Data Protection Regulation and enter into a data processing agreement where needed."],
+  ["Quality", "The work shall be carried out professionally and in accordance with industry standards. Defects shall be reported within a reasonable time after they have been discovered."],
+]
+
+# Questions about a room. The answers are names, and the generator knows them.
+[question.owner_of_landlord]
+hops = 2
+dev = ["Vem äger bolaget som hyr ut lokalerna till {opco}?", "Who owns the company that is the landlord of {opco}?"]
+test = ["Vilken ägare står bakom hyresvärden till {opco}?", "Who is behind the company that lets the premises to {opco}?"]
+
+[question.customers_may_leave]
+hops = 2
+dev = ["Vilka kunder får säga upp sina avtal om bolaget säljs?", "Which customers may end their contract if the company is sold?"]
+test = ["Vilka kunder riskerar vi att förlora på grund av ett ägarbyte?", "Which customers could walk away because of a new owner?"]
+
+[question.supplier_of_board_member]
+hops = 3
+dev = ["Vilken leverantör ägs av någon i styrelsen?", "Which supplier is owned by a member of the board?"]
+test = ["Köper vi från något bolag som en styrelseledamot äger, och i så fall vilket?", "Is there a supplier that belongs to someone on the board, and which one?"]
+
+[question.guaranteed_outside]
+hops = 2
+dev = ["Vilket bolag utanför koncernen har {service} gått i borgen för?", "For which company outside the group has {service} given a guarantee?"]
+test = ["Vems skulder utanför koncernen svarar {service} för?", "Whose debts outside the group does {service} stand behind?"]
+
+[question.owner_of_guaranteed]
+hops = 3
+dev = ["Vem äger det bolag utanför koncernen som {service} har gått i borgen för?", "Who owns the company outside the group whose debts {service} has guaranteed?"]
+test = ["Vilken ägare gynnas av att {service} svarar för skulder utanför koncernen?", "Which owner benefits from the guarantee that {service} has given outside the group?"]
+
+[question.lender_may_call]
+hops = 2
+dev = ["Vilken långivare kan kräva tillbaka sitt lån om bolaget säljs?", "Which lender can demand repayment if the company is sold?"]
+test = ["Vilken kreditgivare måste vi prata med före en försäljning, eftersom lånet annars kan sägas upp?", "Which lender could call its loan because of the sale?"]
+
+[question.customers_with_one_owner]
+hops = 3
+dev = ["Vilka kunder har samma ägare?", "Which customers belong to the same owner?"]
+test = ["Finns det kunder som egentligen hör till samma ägare, och vilka?", "Are any two customers in fact controlled by one owner, and which?"]
+
+[question.opponent]
+hops = 1
+dev = ["Vem kräver skadestånd av {opco}?", "Who claims damages from {opco}?"]
+test = ["Vem ligger {opco} i tvist med?", "Who is {opco} in a dispute with?"]
+
+[question.paid_on_sale]
+hops = 1
+dev = ["Vilka personer får betalt om bolaget säljs?", "Who gets a payment if the company is sold?"]
+test = ["Vilka har en bonus som utlöses av försäljningen?", "Whose bonus is triggered by the sale?"]
+
+[question.permit_outside]
+hops = 2
+dev = ["Vilket bolag utanför koncernen har ett tillstånd som verksamheten behöver?", "Which company outside the group holds a permit?"]
+test = ["Finns något av tillstånden hos ett bolag som inte ingår i köpet, och vilket?", "Is any permit held by a company that is not part of the sale, and which one?"]
+
+[question.pledged_to]
+hops = 1
+dev = ["Till vem är aktierna i {service} pantsatta?", "To whom are the shares in {service} pledged?"]
+test = ["Vilka har pant i aktierna i {service}?", "Who has a pledge over the shares in {service}?"]
+
+[question.not_in_the_room]
+hops = 1
+dev = ["Vem är koncernens revisor?", "Which insurance broker does the group use?"]
+test = ["Vilken advokatbyrå äger {opco}?", "Who is the largest competitor of {opco}?"]
