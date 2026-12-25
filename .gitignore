@@ -1,0 +1,13 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.hypothesis
+/dist
+/data
+/site
+node_modules
+/web/dist
+*.tsbuildinfo
+.DS_Store
