@@ -1,13 +1,14 @@
 """Lets a model read a document into the forms of the ontology, and keeps only what the document really says."""
 
 from dataclasses import dataclass, field
+from itertools import chain
 
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError, create_model
 
 from dealgraph.documents import Document
 from dealgraph.model import Model, ModelError
 from dealgraph.names import letters
-from dealgraph.ontology import FORMS, NAMES, Fact, Form, Head, describe, fact
+from dealgraph.ontology import CLAUSES, NAMES, RELATIONS, Form, Head, describe, fact, many
 
 HEAD = """You read documents of a company sale in Sweden. They are in Swedish or English. Fill in this form about the \
 start of a document:
@@ -25,10 +26,10 @@ and "borrower". In a licence, "licensor" and "licensee". In all other documents,
 
 Use null for what the document does not say. Answer in JSON without line breaks."""
 
-FACTS = f"""You read documents of a company sale in Sweden. They are in Swedish or English. List the facts that the \
+FACTS = """You read documents of a company sale in Sweden. They are in Swedish or English. List the facts that the \
 document states. There are only these kinds of facts, each with its own fields:
 
-{"\n".join(map(describe, FORMS))}
+{forms}
 
 Rules:
 - Each line of the document starts with its number in brackets. Start each fact with the number of the line \
@@ -39,13 +40,14 @@ that states it.
 - Never guess. Use null for what the document does not say.
 - Answer in JSON without line breaks."""
 
+# Every section of a document is read once with each of these: a task, and the form of its answer.
+READINGS = [
+    (FACTS.format(forms="\n".join(map(describe, forms))), create_model("Facts", facts=(many(forms), ...)))
+    for forms in (RELATIONS, CLAUSES)
+]
 
 # What a document about one company calls it without saying so first.
 COMPANY = ("bolaget", "company")
-
-
-class Found(BaseModel):
-    facts: list[Fact]
 
 
 @dataclass
@@ -63,7 +65,7 @@ def read(model: Model, document: Document) -> Reading:
     parties = "\n".join(f"- {p.name}" + (f', called "{p.called}"' if p.called else "") for p in reading.head.parties)
     for section in document.sections():
         text = f"Title: {reading.head.title}\nParties:\n{parties}\n\nDocument:\n{document.numbered(section)}"
-        for answer in model.fill(Found, FACTS, text).get("facts", []):
+        for answer in chain.from_iterable(model.fill(form, task, text).get("facts", []) for task, form in READINGS):
             try:
                 found = fact.validate_python(answer)
             except ValidationError:

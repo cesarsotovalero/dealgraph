@@ -4,8 +4,10 @@ A model reads a document into these forms and nothing else. The descriptions bel
 change here changes what it finds.
 """
 
+from functools import reduce
 from inspect import getdoc
-from typing import Annotated, Literal, get_args, get_origin
+from operator import or_
+from typing import Annotated, Any, Literal, get_args, get_origin
 
 from pydantic import BaseModel, Field, TypeAdapter
 
@@ -193,28 +195,18 @@ class SaleBonus(Form):
     amount: str = Field(description="As written")
 
 
-type Fact = Annotated[
-    Owns
-    | Position
-    | Sales
-    | ChangeOfControl
-    | NoAssignment
-    | Loan
-    | CrossDefault
-    | Guarantee
-    | Security
-    | Release
-    | Dispute
-    | NoDisputes
-    | Permit
-    | Rights
-    | Restriction
-    | SaleBonus,
-    Field(discriminator="kind"),
-]
+RELATIONS = (Owns, Position, Sales, Loan, Guarantee, Security, Release, Dispute, NoDisputes, Permit, SaleBonus)
+# Single sentences deep in a contract. The model misses them if it has to look for everything at once.
+CLAUSES = (ChangeOfControl, NoAssignment, CrossDefault, Rights, Restriction)
+FORMS: tuple[type[Form], ...] = RELATIONS + CLAUSES
 
-FORMS: tuple[type[Form], ...] = get_args(get_args(Fact.__value__)[0])
-fact = TypeAdapter[Fact](Fact)
+
+def many(forms: tuple[type[Form], ...]) -> Any:
+    """The type of a list of facts in these forms. The field `kind` says which form a fact has."""
+    return list[Annotated[reduce(or_, forms), Field(discriminator="kind")]]  # ty: ignore[invalid-type-form]
+
+
+fact = TypeAdapter[Form](get_args(many(FORMS))[0])
 
 # The fields of a form that name a company, a person or an authority.
 NAMES = frozenset(

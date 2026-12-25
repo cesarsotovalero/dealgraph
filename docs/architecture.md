@@ -110,8 +110,8 @@ a leak. Kùzu, the embedded graph database that would fit best, was also [abando
 
 **Open models on your computer.** A data room is confidential. By default nothing leaves the computer.
 
-**Python.** The other parts of this portfolio are in Rust. Here most of the work is in PDF and Word files, vectors and
-measuring, where Python has the better libraries.
+**Python.** Most of the work is in PDF and Word files, vectors and
+measuring, and Python has the better libraries for these.
 
 ## Pages of PDF files
 
