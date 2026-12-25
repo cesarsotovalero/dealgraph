@@ -130,6 +130,12 @@ def test_what_ends_soon(papers):
     assert one(papers.graph(), "ends soon").steps[0].source.document == "soon"
 
 
+def test_a_permit_ends_once(papers):
+    permit = {"kind": "permit", "holder": "Target Works AB", "permit": "waste", "until": "30 June 2027"}
+    papers.add("7/permit", [("Target Works AB", "other"), ("The County", "other")], permit, ends="30 June 2027")
+    assert one(papers.graph(), "ends soon").title == "The permit of Target Works AB for waste ends on 2027-06-30"
+
+
 def test_dates():
     assert day("30 juni 2027") == day("den 30 June 2027") == day("2027-06-30")
     assert day("31 februari 2027") is None
