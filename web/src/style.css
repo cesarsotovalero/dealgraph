@@ -263,7 +263,7 @@ button:disabled {
   position: relative;
 }
 .thread li:nth-child(odd) {
-  margin-left: 1.6rem;
+  margin-left: 1.1rem;
 }
 .pin {
   position: absolute;
@@ -279,7 +279,7 @@ button:disabled {
 .slip {
   display: block;
   width: 100%;
-  padding: 0.8rem 1.2rem 0.9rem 2.6rem;
+  padding: 0.8rem 1.2rem 0.9rem 2.75rem;
   background: var(--paper);
   border: 0;
   border-radius: 1px;
