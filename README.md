@@ -15,8 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#one-sale-five-documents">Example</a> &nbsp;|&nbsp;
-  <a href="https://www.cesarsotovalero.net/dealgraph/">Live demo</a> &nbsp;|&nbsp;
+  <a href="https://www.cesarsotovalero.net/dealgraph/"><b>Try it in the browser</b></a> &nbsp;|&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;|&nbsp;
   <a href="docs/test.md">The test</a> &nbsp;|&nbsp;
   <a href="docs/architecture.md">Architecture</a>
@@ -29,42 +28,52 @@ follows the connections to the risks.
 
 ## One sale, five documents
 
-Tallmora Holding AB is for sale. It has two loans, and the second one looks harmless:
+Tallmora Holding AB is for sale. Its bank, Ytterhed Kredit, can demand its 95 million kronor back if the owner changes.
+Buyers look for that clause, so they plan to borrow 95 million elsewhere. Four other documents change the plan:
 
-1. The **Swedish loan agreement** with Ytterhed Kredit says that the bank can call its loan of 95 million kronor if
-   Granvik Invest stops owning more than half of Tallmora. That is what a sale does.
-2. The **English loan agreement** between Mossebo Finans and a subsidiary says nothing about a sale. But Mossebo can call
-   its loan if another loan of the group falls due early. So the first clause sets off the second.
-3. A **letter of guarantee** says that a sister company answers for that second loan. Two **pledges** give Mossebo the
-   floating charge of the subsidiary and the shares in another one.
+1. A **loan agreement** between Mossebo Finans and a subsidiary says nothing about a new owner. But Mossebo can demand its
+   55 million back if *another* loan of the group falls due early. So the first clause sets off this one.
+2. In a **letter of guarantee**, a sister company answers for that second loan.
+3. Two **pledges** give Mossebo the floating charge of the subsidiary and the shares in another one.
 
-A buyer who reads only the loan with the sale clause refinances 95 million kronor, and is 55 million short. DealGraph shows
-the chain:
+So the buyer needs 150 million. One agreement is in Swedish, the other in English, and none of the five documents mentions
+the chain. DealGraph shows it, with the sentence behind each step:
 
 ![The risk "Mossebo Finans AB can call its loan because Ytterhed Kredit AB can", as five slips of paper tied by a red thread, each with its quote and document](docs/images/risk.png)
 
-A click on a step opens the document, with the sentence marked:
+A click on a step opens the document at that sentence:
 
 ![The page of the English loan agreement beside the risk, with the clause marked in yellow](docs/images/clause.png)
 
-The companies, people and documents are made up. [Open the example](https://www.cesarsotovalero.net/dealgraph/) and look
-at all 21 risks in its 51 documents.
+The companies, people and documents are made up. [Open the example](https://www.cesarsotovalero.net/dealgraph/) to see all
+21 risks in its 51 documents.
+
+## One question, three documents
+
+*Which supplier is owned by a member of the board?* No single document says it. DealGraph answers **Hedlunda Elektronik AB**
+and shows how it got there:
+
+| Step | Document |
+| --- | --- |
+| Stefan Norling is on the board of Tallmora Holding AB | 1.3 Registreringsbevis |
+| Stefan Norling owns 75% of Hedlunda Elektronik AB | 3.13 Kreditupplysning |
+| Hedlunda Elektronik AB is the supplier of Tallmora Mätteknik AB | 3.12 Leverantörsavtal |
 
 ## Why trust it
 
 | Question | Answer |
 | --- | --- |
-| Does it find the risks? | **94 of 103** risks that were planted in five made-up data rooms with 258 documents. Their sentences are other ones than those it was developed with |
+| Does it find the risks? | **94 of 103** risks that were planted in five made-up data rooms with 258 documents. None of their clauses were used during the development |
 | How often is it wrong? | 7 of its 101 findings were false alarms. Five were the same mistake |
 | Does it beat a plain search? | On 120 questions, it gave exactly the right names to 75. The same model with a plain search for the closest passages gave 25 |
-| Does the model make things up? | It can misread a clause, so check the line that it points to. But it never writes a sentence that you see, and never says that something is a risk. Names that are not in the document are thrown away |
+| Does it make things up? | It can misread a clause, so check the line that it points to. But it never writes a sentence that you see, and never says that something is a risk. Names that are not in the document are thrown away |
 | Does it work on real documents? | On 42 real Swedish annual reports it found 38 of the 44 owners and subsidiaries that the text names. Nobody has tried it on a real data room yet |
 
 [The whole test](docs/test.md), with what it misses and why the numbers look better than a real data room would.
 
 ## What it looks for
 
-| | |
+| Area | Risks |
 | --- | --- |
 | **Finance** | A loan that can be called on the sale. A loan that falls because another one does. A guarantee for a company that is not part of the sale. The same thing pledged twice |
 | **Commercial** | A customer or supplier that can leave on the sale, and what the customer is worth. Several customers with one owner. Exclusivity, lowest prices, non-compete clauses. Deals with somebody on the board or with the seller. Contracts that end soon |
@@ -77,13 +86,28 @@ clause away.
 ## What you can use it for
 
 - **Read a data room.** Put the documents in a folder, and get a list of risks to check, each with its chain of clauses.
-- **Ask questions** in Swedish or English that need several documents, such as *Which supplier is owned by a member of the
-  board?*
+- **Ask questions** in Swedish or English that need several documents.
 - **Work behind barriers.** Say who may open which folder. The bank then sees only the risks and names that its own
   documents show.
 - **Test your own reader.** The [generator](benchmark/rooms.py) writes data rooms with planted risks and the right answers.
 
 ## Quick start
+
+### In the browser
+
+[Open the example](https://www.cesarsotovalero.net/dealgraph/). There is nothing to install. The menu *Show what they see*
+switches between the deal team, a commercial adviser and a lender.
+
+### The example on your computer
+
+With [Docker](https://docs.docker.com/get-started/get-docker/) and nothing else:
+
+```sh
+docker build -t dealgraph https://github.com/cesarsotovalero/dealgraph.git
+docker run --rm -p 127.0.0.1:8080:8080 dealgraph     # open http://localhost:8080
+```
+
+### Your own documents
 
 You need [uv](https://docs.astral.sh/uv/), [Node](https://nodejs.org) 24 and [Ollama](https://ollama.com). Everything runs
 on your computer, so no document leaves it. You need no key and pay nothing.
@@ -91,17 +115,10 @@ on your computer, so no document leaves it. You need no key and pay nothing.
 ```sh
 git clone https://github.com/cesarsotovalero/dealgraph && cd dealgraph
 npm --prefix web ci && npm --prefix web run build
-
-uv run dealgraph serve example/tallmora    # open http://localhost:8080
-```
-
-The example has already been read, so this needs no model. For new questions and your own documents, get the two models:
-
-```sh
 ollama pull gemma4:e4b-it-qat && ollama pull embeddinggemma-2:270m
 ```
 
-Then put your documents into a folder, as PDF, Word, HTML or text files, and add a file `deal.toml`:
+Put the documents into a folder, as PDF, Word, HTML or text files, and add a file `deal.toml`:
 
 ```toml
 target = "Name of the company for sale AB"
@@ -113,15 +130,17 @@ closing = 2027-03-31
 ```
 
 ```sh
-uv run dealgraph read ~/my-data-room       # about 40 seconds for a short document, without a graphics card
-uv run dealgraph serve ~/my-data-room
+uv run dealgraph read ~/my-data-room
+uv run dealgraph serve ~/my-data-room      # open http://localhost:8080
 ```
+
+Without a graphics card, a short document takes about 40 seconds. Each command needs the name of the folder:
 
 | Command | What you get |
 | --- | --- |
 | `dealgraph read` | Reads new and changed documents. What it learns goes into one file next to the folder |
 | `dealgraph flags` | The risks in the terminal |
-| `dealgraph ask <folder> "…"` | The answer to a question, with its steps |
+| `dealgraph ask` | The answer to the question that follows the folder, with its steps |
 | `dealgraph serve` | The web interface and the [HTTP API](docs/architecture.md#api) |
 | `dealgraph export` | The interface as files, for a page without a server |
 
@@ -129,30 +148,32 @@ Any other server with the HTTP interface of OpenAI works too. Set `DEALGRAPH_MOD
 `DEALGRAPH_EMBEDDING_MODEL` and, if it asks for one, `DEALGRAPH_MODEL_KEY`. If that server is not yours, your documents go
 there.
 
-To try the example without installing anything but Docker, after the first release:
-`docker run -p 127.0.0.1:8080:8080 ghcr.io/cesarsotovalero/dealgraph`
-
 ## How it works
 
 ### From documents to risks
 
+A model is good at reading a clause and bad at being right every time. So it only reads. Plain code decides what is a risk,
+in the same way each time, and a lawyer can check the rule.
+
 ```mermaid
-flowchart LR
-    docs["PDF and Word files,<br/>Swedish or English"] --> model["Open model<br/>fills in 16 forms"]
-    model --> check{"Line and names<br/>are there?"}
-    check -- yes --> names["Same company?<br/>Organisation number<br/>or same letters"]
-    check -- no --> out["Left out"]
-    names --> graph["Graph of what<br/>you may see"]
-    graph --> rules["Rules in<br/>plain code"]
-    rules --> risks["Risks with a line<br/>for each step"]
+flowchart TB
+    subgraph reads["The model reads"]
+        direction LR
+        docs["Documents in<br/>Swedish or English"] --> forms["Forms with names<br/>and line numbers"]
+    end
+    subgraph decides["Plain code decides"]
+        direction LR
+        check["Checks the names<br/>against the text"] --> ties["Connects what<br/>you may see"] --> rules["Follows the links<br/>to the risks"]
+    end
+    reads --> decides
 ```
 
 ### The chain in the example
 
 ```mermaid
-flowchart LR
-    sale(["Granvik Invest sells<br/>Tallmora Holding"]) -- "loan agreement 2.1" --> a["Ytterhed Kredit<br/>may call 95 MSEK"]
-    a -- "loan agreement 2.2" --> b["Mossebo Finans<br/>may call 55 MSEK"]
+flowchart TB
+    sale(["Granvik Invest sells Tallmora Holding"]) -- "loan agreement 2.1" --> a["Ytterhed Kredit may call 95 million"]
+    a -- "loan agreement 2.2" --> b["Mossebo Finans may call 55 million"]
     b -- "guarantee 2.3" --> c["Tallmora Service<br/>has to pay"]
     b -- "pledge 2.4" --> d["Floating charge of<br/>Tallmora Mätteknik"]
     b -- "pledge 2.10" --> e["Shares in<br/>Tallmora Kalibrering"]
@@ -172,8 +193,8 @@ flowchart LR
 - No text recognition. A scanned page is listed as *not read*.
 - No login. The server answers only your own computer. The menu *Show what they see* checks the barriers, it does not
   enforce them on other people.
-- The test documents are made up, short and clean, and the same person wrote them and the rules. Real contracts are longer
-  and worse.
+- The test documents are made up, short and clean, and the same person wrote the documents and the rules. Real contracts
+  are longer and worse.
 - Two spellings of a name without an organisation number stay two companies until you say on the page *Names* that they
   are one.
 

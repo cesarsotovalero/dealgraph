@@ -12,9 +12,9 @@ flowchart LR
     extract --> check{"Line and names<br/>are there?"}
     check -- yes --> store[("SQLite")]
     check -- no --> out["Left out,<br/>and kept as such"]
-    store --> names["names.py<br/>who is who"] --> graph["graph.py<br/>for one viewer"]
-    graph --> flags["flags.py<br/>rules in plain code"] --> page["Interface and<br/>command line"]
-    graph --> ask["ask.py<br/>runs a plan"] --> page
+    store --> names["names.py<br/>who is who"] --> ties["graph.py<br/>for one viewer"]
+    ties --> flags["flags.py<br/>rules in plain code"] --> page["Interface and<br/>command line"]
+    ties --> ask["ask.py<br/>runs a plan"] --> page
 ```
 
 | Module | Job |
@@ -119,8 +119,7 @@ a leak. Kùzu, the embedded graph database that would fit best, was also [abando
 
 **Open models on your computer.** A data room is confidential. By default nothing leaves the computer.
 
-**Python.** Most of the work is in PDF and Word files, vectors and
-measuring, and Python has the better libraries for these.
+**Python.** Most of the work is in PDF and Word files, vectors and measuring, and Python has the better libraries for these.
 
 ## Pages of PDF files
 
