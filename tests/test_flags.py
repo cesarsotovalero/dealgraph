@@ -92,6 +92,14 @@ def test_the_same_shares_are_pledged_twice(papers):
     assert not findings(papers.graph())
 
 
+def test_a_letter_that_gives_shares_back_and_mixes_up_who_gave_them(papers):
+    papers.add("a", [], pledge("A Bank AB", "samtliga aktier i Target Works AB"))
+    papers.add("b", [], pledge("B Bank AB", "all shares in Target Works AB"))
+    mixed = {"kind": "release", "what": "security", "company": "Target Works AB", "other": "Target Holding AB"}
+    papers.add("c", [("A Bank AB", "other")], {**mixed, "asset": "shares"})
+    assert not findings(papers.graph())
+
+
 def test_a_supplier_of_a_board_member(papers):
     papers.add("a", [("Target Works AB", "customer"), ("Parts AB", "supplier")])
     papers.add("b", [("Target Works AB", "customer"), ("Other Parts AB", "supplier")])

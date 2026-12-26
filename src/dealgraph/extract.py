@@ -17,7 +17,7 @@ title: The title of the document
 signed: The date of the document, as written
 ends: The last day of a contract that has a fixed end, as written
 parties: Each party once. The companies and people that the document is between, or that it is about. Leave out people \
-who only sign for a company.
+who only sign for a company, and companies that are only in a list or a table.
   name: Full name as written, with its legal form such as AB, but without the organisation number
   called: What the document calls the party from then on, such as "Kunden", "Banken" or "the Lender"
   role: What the party is in this document. In a lease, "landlord" and "tenant". In a consultancy agreement, \
@@ -35,7 +35,7 @@ Rules:
 - Each line of the document starts with its number in brackets. Start each fact with the number of the line \
 that states it.
 - Write full names of companies and people, never "Kunden", "Bolaget", "the Lender" or another stand-in.
-- A line can state several facts. List each one, but list no fact twice.
+- A line can state several facts. List each one, but list no fact twice. In a table, every row is a fact of its own.
 - Most lines state no fact of these kinds. Skip them. If no line does, the list is empty.
 - Never guess. Use null for what the document does not say.
 - Answer in JSON without line breaks."""
@@ -125,7 +125,9 @@ def check(document: Document, head: Head, found: Form) -> tuple[Form, str | None
     names = {}
     for name in NAMES & found.model_fields_set:
         if value := getattr(found, name):
-            names[name] = called.get(term(value), value)
+            # "Alfa AB and its affiliates" is Alfa AB.
+            party = next((p for p in parties if letters(value).startswith(letters(p))), value)
+            names[name] = called.get(term(value), party)
             if len(value) > 80 or term(names[name]) in ("", *COMPANY) or letters(names[name]) not in text:
                 return found, f'"{value}" is not a name in the document'
     # The other party of a contract between two is one of the two.

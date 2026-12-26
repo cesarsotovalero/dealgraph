@@ -21,7 +21,7 @@ flowchart LR
 | --- | --- |
 | `documents.py` | Reads files and cuts them into lines: sentences, headings and rows of tables |
 | `ontology.py` | The closed list of facts. Its descriptions are the instructions of the model |
-| `extract.py` | Asks the model for the facts of a document, and checks them |
+| `extract.py` | Asks the model for the facts of a document, then for its clauses, and checks them |
 | `names.py` | Merges names by organisation number and letters, and proposes the rest |
 | `graph.py` | Connects the facts of the documents that a viewer may open. Knows the group and what was released |
 | `flags.py` | The rules that find risks |
@@ -41,12 +41,17 @@ sequenceDiagram
     M-->>D: title, dates, parties and what they are called
     D->>M: the parties, and the text with numbered lines
     M-->>D: facts, each with the number of its line
+    D->>M: the same, with the kinds of clauses
+    M-->>D: clauses, each with the number of its line
     D->>D: replace "Kunden" by the name of the customer
     D->>D: leave out facts that point nowhere or name somebody who is not there
 ```
 
 The model points to a line by its number instead of copying the sentence. That is faster, and a quote can't be wrong,
 because the program takes it from the document.
+
+Every document is read twice, once for facts such as loans and owners, and once for clauses. In one go, the small model
+overlooked single sentences deep in a contract, such as the one that lets a second loan fall with the first.
 
 There are 16 kinds of facts, such as *owns*, *guarantee*, *change of control* and *release*. One of them, *no
 assignment*, is no risk in a sale of shares. It is there because the model otherwise takes "the contract may not be
@@ -93,6 +98,10 @@ flowchart LR
 
 A plan has a start, at most three links to follow, and a filter. The model can only choose from fixed lists, so a plan
 always runs. The page shows the plan in words. If the question was read wrongly, you see it.
+
+The model first says the chain in words, such as *board and chief executive owns somebody, of these the suppliers*, and
+then fills in the fields. On the 24 questions about the example, a small model made the right plan for 14 without this
+sentence and for 22 with it.
 
 For other questions the model reads the eight passages that are closest to the question. It has to copy its answer from a
 line and give the number of the line.

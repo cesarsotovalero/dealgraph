@@ -167,17 +167,20 @@ class Graph:
         return any(r.form.what == edge.kind and self._frees(r, edge) for r in self._releases)
 
     def _frees(self, release: Edge, edge: Edge) -> bool:
-        names = set(release.ends.values())
         if edge.kind == "security":
-            return edge.ends["creditor"] in names and bool(self.asset(release) & self.asset(edge))
-        return names <= set(edge.ends.values())
+            # The letter that gives a pledge back names the creditor, if not as the one who gives it back.
+            letter = {i for c in self.contracts if c.document == release.source.document for i in c.parties}
+            return edge.ends["creditor"] in letter | set(release.ends.values()) and bool(
+                self.asset(release) & self.asset(edge)
+            )
+        return set(release.ends.values()) <= set(edge.ends.values())
 
     def asset(self, edge: Edge) -> set[tuple[str, str]]:
         """What is pledged: the kind of thing, and the companies in its name or else the one that pledges it."""
         words = letters(edge.form.asset or "")
         if any(w in words for w in ("aktie", "share")):
             named = {i for i, e in self.names.entities.items() if any(letters(n) in words for n in e.names)}
-            return {("shares", i) for i in named} or {("shares", words)}
+            return {("shares", i) for i in named} or {("shares", edge.ends.get("company", words))}
         if any(w in words for w in ("företagsinteckning", "floatingcharge")):
             return {("floating charge", edge.ends.get("pledgor", ""))}
         return {("other", words)}

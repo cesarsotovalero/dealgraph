@@ -33,6 +33,14 @@ def test_a_fact_needs_names_and_a_line_that_the_document_has() -> None:
     assert check(d, head(), owns("Somebody Else AB"))[1] == '"Somebody Else AB" is not a name in the document'
 
 
+def test_more_words_around_a_party_are_left_out() -> None:
+    d = document("Granvik AB (the Supplier)", "The Supplier and its affiliates are owned by Johan Berg.")
+    fact, problem = check(
+        d, head(("Granvik AB", "the Supplier"), ("Buyer AB", None)), owns("Granvik AB and its affiliates")
+    )
+    assert (fact, problem) == (owns("Granvik AB"), None)
+
+
 def test_the_other_party_of_a_loan_is_its_lender_and_not_the_seller() -> None:
     d = document(
         "Tall AB (the Borrower), Sund Bank AB (the Lender)", "If Granvik AB sells, the Lender may call the loan."

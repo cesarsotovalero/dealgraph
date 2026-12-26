@@ -179,7 +179,8 @@ class Rights(Form):
 
 
 class Restriction(Form):
-    """A company may not compete, may only buy from or sell to one party, or must give somebody its lowest price."""
+    """A company may not compete, may only buy from one party (such as "hela sitt behov") or sell to one party, or must
+    give somebody its lowest price."""
 
     kind: Literal["restriction"]
     company: str = Field(description="The company that is bound")
