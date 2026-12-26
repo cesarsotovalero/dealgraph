@@ -356,7 +356,8 @@ def from_text(model: Model, g: Graph, passages: Passages, text: str) -> Answer:
         if t.line in range(len(lines)):
             source = lines[t.line]
             document, reading = g.documents[source.document]
-            name = stand_ins(reading.head).get(term(t.answer), t.answer) if reading else t.answer
+            said = t.answer.rstrip(" .")
+            name = stand_ins(reading.head).get(term(said), said) if reading else said
             if letters(name) and letters(name) in letters(document.text):
                 results.setdefault(key(name), Result(name, (Step(g.quote(source), source),)))
     return Answer("text", list(results.values()))

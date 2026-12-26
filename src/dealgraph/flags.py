@@ -91,8 +91,11 @@ def up_to(amount: str | None) -> str:
 def on_sale(g: Graph) -> Iterator[tuple[Edge, bool]]:
     """Clauses that the sale sets off, and whether they are about a loan."""
     lenders = {e.ends["lender"] for e in g.of("loan")} | g.counterparties("lender").keys()
+    paid = {e.source for e in g.of("sale bonus")}
     for e in g.of("change of control"):
-        if e.ends["company"] in g.group and e.ends["other"] not in g.group and e.form.effect != "no effect":
+        if e.form.effect == "no effect" or e.source in paid:  # who is paid on the sale may not leave because of it
+            continue
+        if e.ends["company"] in g.group and e.ends["other"] not in g.group:
             loan = e.form.effect == "may call the loan" or e.ends["other"] in lenders
             yield e, loan
 
