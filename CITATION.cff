@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use this software or its test, please cite it.
+type: software
+title: "DealGraph: risks in a data room that no single document shows, with the clause behind each step"
+authors:
+  - family-names: Soto Valero
+    given-names: César
+license: MIT
+repository-code: https://github.com/cesarsotovalero/dealgraph
+keywords:
+  - due diligence
+  - mergers and acquisitions
+  - knowledge graph
+  - GraphRAG
+  - information extraction
+  - Sweden
+  - Python

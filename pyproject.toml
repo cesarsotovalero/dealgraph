@@ -1,0 +1,54 @@
+[project]
+name = "dealgraph"
+version = "0.1.0"
+description = "Reads the documents of a company sale, connects them, and finds the risks that no single document shows"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "César Soto Valero" }]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168",
+    "httpx>=0.29",
+    "lxml>=6.2",
+    "numpy>=2.5",
+    "pydantic>=2.14",
+    "pypdfium2>=5.16",
+    "python-docx>=1.2",
+    "uvicorn>=0.58",
+]
+
+[project.scripts]
+dealgraph = "dealgraph.cli:main"
+
+[project.urls]
+Repository = "https://github.com/cesarsotovalero/dealgraph"
+
+[dependency-groups]
+dev = ["fpdf2>=2.9", "pytest>=9.2", "ruff>=0.17", "ty>=1.5"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PL", "S"]
+ignore = [
+    "RUF001", # Swedish text has characters that look like others
+    "RUF002",
+    "PLR0911",
+    "PLR0912",
+    "PLR0913",
+    "PLR2004", # small numbers in rules are explained next to them
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"benchmark/rooms.py" = ["E501"] # long sentences and tables of names
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

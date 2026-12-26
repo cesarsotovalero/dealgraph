@@ -1,0 +1,16 @@
+# What DealGraph needs to know about the sale.
+target = "Tallmora Holding AB"
+closing = 2027-03-31
+questions = [
+  "Vilka kunder får säga upp sina avtal om bolaget säljs?",
+  "Which supplier is owned by a member of the board?",
+  "Who owns the company outside the group whose debts Tallmora Service AB has guaranteed?",
+  "Vilken långivare kan kräva tillbaka sitt lån om bolaget säljs?",
+  "How often are the instruments calibrated?",
+]
+
+# Who may open which folders. A viewer sees only what these documents say.
+[viewers]
+"Deal team" = ["*"]
+"Commercial adviser" = ["1 *", "3 *", "4 *", "7 *"]
+"Lender" = ["1 *", "2 *"]
