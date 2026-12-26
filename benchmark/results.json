@@ -1,0 +1,5310 @@
+{
+ "model": "gemma4:e4b-it-qat",
+ "embedding": "embeddinggemma-2:270m",
+ "risks": [
+  {
+   "room": "1",
+   "kind": "loan can be called",
+   "right": true,
+   "expected": [
+    "Forsaström Bank AB (publ)"
+   ],
+   "found": [
+    "Forsaström Bank AB can call its loan when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "loan falls with another",
+   "right": false,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "guarantee for an outsider",
+   "right": true,
+   "expected": [
+    "Granhulta Service AB",
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Granhulta Service AB guarantees the debt of Aspvik Marin AB, which is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "pledged twice",
+   "right": true,
+   "expected": [
+    "Granhulta Service AB",
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "found": [
+    "The shares in Granhulta Service AB are pledged to Björkvreten Finans AB and Ljungtorpa Finans AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Svanhalla Livsmedel AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Klintmåla Livsmedel AB"
+   ],
+   "found": [
+    "Klintmåla Livsmedel AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Häggfors Pappersbruk AB"
+   ],
+   "found": [
+    "Häggfors Pappersbruk AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "bound to one party",
+   "right": true,
+   "expected": [
+    "Ytterhed Läkemedel AB"
+   ],
+   "found": [
+    "Granhulta Mätteknik AB must give its lowest price to Ytterhed Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Sjöryda Energi AB"
+   ],
+   "found": [
+    "The contract with Sjöryda Energi AB ends on 2027-10-28"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "contract ends on the sale",
+   "right": false,
+   "expected": [
+    "Lommaryd Komponenter AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Åkernäs Plast AB",
+    "Eva Norling"
+   ],
+   "found": [
+    "Åkernäs Plast AB, a supplier, belongs to Eva Norling"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "customers with one owner",
+   "right": true,
+   "expected": [
+    "Älghult Gruppen AB",
+    "Svanhalla Livsmedel AB",
+    "Häggfors Pappersbruk AB"
+   ],
+   "found": [
+    "Svanhalla Livsmedel AB and Häggfors Pappersbruk AB belong to Älghult Gruppen AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Aspvik Fastigheter AB",
+    "Ingrid Tegnér"
+   ],
+   "found": [
+    "Aspvik Fastigheter AB, a landlord, belongs to Ingrid Tegnér"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Olstorpa Lokaler AB"
+   ],
+   "found": [
+    "The contract with Olstorpa Lokaler AB ends on 2027-08-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Erik Öhrn"
+   ],
+   "found": [
+    "Erik Öhrn gets 3 MSEK from Granhulta Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Mikael Malmsten"
+   ],
+   "found": [
+    "Mikael Malmsten gets SEK 5,000,000 from Granhulta Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "rights held by others",
+   "right": true,
+   "expected": [
+    "Tjärnvik Design AB"
+   ],
+   "found": [
+    "Tjärnvik Design AB owns the rights to control software TallView"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "permit held by an outsider",
+   "right": true,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Aspvik Marin AB holds a permit but is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Granhulta Kalibrering AB"
+   ],
+   "found": [
+    "The permit of Granhulta Kalibrering AB for verksamhet med joniserande strålning ends on 2027-07-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "1",
+   "kind": "dispute that was not disclosed",
+   "right": true,
+   "expected": [
+    "Eklövsta Läkemedel AB"
+   ],
+   "found": [
+    "The dispute with Eklövsta Läkemedel AB is not in the seller's disclosures"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "loan can be called",
+   "right": true,
+   "expected": [
+    "Bäckahult Kredit AB"
+   ],
+   "found": [
+    "Bäckahult Kredit AB can call its loan when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "loan falls with another",
+   "right": true,
+   "expected": [
+    "Västerholma Kredit AB"
+   ],
+   "found": [
+    "Västerholma Kredit AB can call its loan because Bäckahult Kredit AB can"
+   ],
+   "cited": 4,
+   "cited_right": 4,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "guarantee for an outsider",
+   "right": true,
+   "expected": [
+    "Norrbygda Service AB",
+    "Bergsäter Marin AB"
+   ],
+   "found": [
+    "Norrbygda Service AB guarantees the debt of Bergsäter Marin AB, which is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "pledged twice",
+   "right": true,
+   "expected": [
+    "Norrbygda Service AB",
+    "Ljungtorpa Bank AB (publ)",
+    "Dalkarlsbo Bank AB (publ)"
+   ],
+   "found": [
+    "The shares in Norrbygda Service AB are pledged to Ljungtorpa Bank AB and Dalkarlsbo Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "contract ends on the sale",
+   "right": false,
+   "expected": [
+    "Hultafall Kemi AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Rönnfors Läkemedel AB"
+   ],
+   "found": [
+    "Rönnfors Läkemedel AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "Stenbodal Läkemedel AB must consent to the sale"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "bound to one party",
+   "right": true,
+   "expected": [
+    "Gisselbo Fjärrvärme AB"
+   ],
+   "found": [
+    "Norrbygda Mätteknik AB may not compete with Gisselbo Fjärrvärme AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Grimsnäs Livsmedel AB"
+   ],
+   "found": [
+    "The contract with Grimsnäs Livsmedel AB ends on 2027-10-28"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Häggfors Plast AB"
+   ],
+   "found": [
+    "Häggfors Plast AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Furunda Gjuteri AB",
+    "Eva Ström"
+   ],
+   "found": [
+    "Furunda Gjuteri AB, a supplier, belongs to Eva Ström"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "customers with one owner",
+   "right": true,
+   "expected": [
+    "Olstorpa Gruppen AB",
+    "Grimsnäs Livsmedel AB",
+    "Brännfors Läkemedel AB"
+   ],
+   "found": [
+    "Grimsnäs Livsmedel AB and Brännfors Läkemedel AB belong to Olstorpa Gruppen AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Bergsäter Fastigheter AB",
+    "Ingrid Lindroth"
+   ],
+   "found": [
+    "Bergsäter Fastigheter AB, a landlord, belongs to Ingrid Lindroth"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Hedlunda Lokaler AB"
+   ],
+   "found": [
+    "The contract with Hedlunda Lokaler AB ends on 2027-09-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Ulrika Brandel"
+   ],
+   "found": [
+    "Ulrika Brandel gets 3 miljoner kronor from Norrbygda Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Erik Dahlqvist"
+   ],
+   "found": [
+    "Erik Dahlqvist gets SEK 2 million from Norrbygda Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "rights held by others",
+   "right": true,
+   "expected": [
+    "Näsviken Konsult AB"
+   ],
+   "found": [
+    "Näsviken Konsult AB owns the rights to control software TallView"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "permit held by an outsider",
+   "right": true,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [
+    "Bergsäter Marin AB holds a permit but is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Norrbygda Kalibrering AB"
+   ],
+   "found": [
+    "The permit of Norrbygda Kalibrering AB for carry out work with ionising radiation ends on 2027-07-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "2",
+   "kind": "dispute that was not disclosed",
+   "right": true,
+   "expected": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "The dispute with Stenbodal Läkemedel AB is not in the seller's disclosures"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "loan can be called",
+   "right": true,
+   "expected": [
+    "Brännfors Kredit AB"
+   ],
+   "found": [
+    "Brännfors Kredit AB can call its loan when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "loan falls with another",
+   "right": true,
+   "expected": [
+    "Ramsvik Kredit AB"
+   ],
+   "found": [
+    "Ramsvik Kredit AB can call its loan because Brännfors Kredit AB can"
+   ],
+   "cited": 4,
+   "cited_right": 4,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "guarantee for an outsider",
+   "right": true,
+   "expected": [
+    "Strömsholma Service AB",
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "Strömsholma Service AB guarantees the debt of Cederhult Marin AB, which is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "pledged twice",
+   "right": true,
+   "expected": [
+    "Strömsholma Service AB",
+    "Lindhulta Kredit AB",
+    "Eklövsta Bank AB (publ)"
+   ],
+   "found": [
+    "The shares in Strömsholma Service AB are pledged to Lindhulta Kredit AB and Eklövsta Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Fagerlida Pappersbruk AB"
+   ],
+   "found": [
+    "Fagerlida Pappersbruk AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Vintrosa Pappersbruk AB"
+   ],
+   "found": [
+    "Vintrosa Pappersbruk AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Ljungtorpa Fjärrvärme AB"
+   ],
+   "found": [
+    "Ljungtorpa Fjärrvärme AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "bound to one party",
+   "right": true,
+   "expected": [
+    "Kvarnudda Kemi AB"
+   ],
+   "found": [
+    "Strömsholma Mätteknik AB is bound to buy from or sell to only Kvarnudda Kemi AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Västerholma Energi AB"
+   ],
+   "found": [
+    "The contract with Västerholma Energi AB ends on 2027-06-28"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "bound to one party",
+   "right": true,
+   "expected": [
+    "Hedlunda Elektronik AB"
+   ],
+   "found": [
+    "Strömsholma Mätteknik AB may not compete with Hedlunda Elektronik AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Rimbolund Elektronik AB",
+    "Ingrid Dahlqvist"
+   ],
+   "found": [
+    "Rimbolund Elektronik AB, a supplier, belongs to Ingrid Dahlqvist"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "customers with one owner",
+   "right": true,
+   "expected": [
+    "Ekeberga Industrier AB",
+    "Sandhagen Stål AB",
+    "Fagerlida Pappersbruk AB"
+   ],
+   "found": [
+    "Sandhagen Stål AB and Fagerlida Pappersbruk AB belong to Ekeberga Industrier AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Cederhult Fastigheter AB",
+    "Eva Bergenholm"
+   ],
+   "found": [
+    "Cederhult Fastigheter AB, a landlord, belongs to Eva Bergenholm"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Lokaler AB"
+   ],
+   "found": [
+    "The contract with Dalkarlsbo Lokaler AB ends on 2027-09-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Helena Rosenlund"
+   ],
+   "found": [
+    "Helena Rosenlund gets 2 MSEK from Strömsholma Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Oskar Hallgren"
+   ],
+   "found": [
+    "Oskar Hallgren gets 2 000 000 kronor from Strömsholma Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "rights held by others",
+   "right": true,
+   "expected": [
+    "Bäckahult Konsult AB"
+   ],
+   "found": [
+    "Bäckahult Konsult AB owns the rights to styrprogrammet TallView"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Lommaryd Software AB"
+   ],
+   "found": [
+    "Lommaryd Software AB must consent to the sale"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "permit held by an outsider",
+   "right": true,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "Cederhult Marin AB holds a permit but is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Strömsholma Kalibrering AB"
+   ],
+   "found": [
+    "The permit of Strömsholma Kalibrering AB for carry out work with ionising radiation ends on 2027-10-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "3",
+   "kind": "dispute that was not disclosed",
+   "right": true,
+   "expected": [
+    "Kvarnudda Kemi AB"
+   ],
+   "found": [
+    "The dispute with Kvarnudda Kemi AB is not in the seller's disclosures"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "loan can be called",
+   "right": true,
+   "expected": [
+    "Hultafall Bank AB (publ)"
+   ],
+   "found": [
+    "Hultafall Bank AB (publ) can call its loan when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "loan falls with another",
+   "right": true,
+   "expected": [
+    "Svanhalla Bank AB (publ)"
+   ],
+   "found": [
+    "Svanhalla Bank AB (publ) can call its loan because Hultafall Bank AB (publ) can"
+   ],
+   "cited": 4,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "guarantee for an outsider",
+   "right": true,
+   "expected": [
+    "Ådalsnäs Service AB",
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Ådalsnäs Service AB guarantees the debt of Djupedala Marin AB, which is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "pledged twice",
+   "right": true,
+   "expected": [
+    "Ådalsnäs Service AB",
+    "Furunda Finans AB",
+    "Dalkarlsbo Finans AB"
+   ],
+   "found": [
+    "The shares in Ådalsnäs Service AB are pledged to Furunda Finans AB and Dalkarlsbo Finans AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Alviksta Läkemedel AB"
+   ],
+   "found": [
+    "Alviksta Läkemedel AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Mossebo Kemi AB"
+   ],
+   "found": [
+    "Mossebo Kemi AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Tjärnvik Läkemedel AB must consent to the sale"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "bound to one party",
+   "right": true,
+   "expected": [
+    "Västerholma Stål AB"
+   ],
+   "found": [
+    "Ådalsnäs Mätteknik AB may not compete with Västerholma Stål AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Björkvreten Läkemedel AB"
+   ],
+   "found": [
+    "The contract with Björkvreten Läkemedel AB ends on 2027-07-28"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "contract ends on the sale",
+   "right": false,
+   "expected": [
+    "Gisselbo Plast AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Ytterhed Komponenter AB",
+    "Lars Sundell"
+   ],
+   "found": [
+    "Ytterhed Komponenter AB, a supplier, belongs to Lars Sundell"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "customers with one owner",
+   "right": true,
+   "expected": [
+    "Ulvshyttan Industrier AB",
+    "Kråkvik Fjärrvärme AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Tjärnvik Läkemedel AB and Kråkvik Fjärrvärme AB belong to Ulvshyttan Industrier AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Djupedala Fastigheter AB",
+    "Camilla Ekstam"
+   ],
+   "found": [
+    "Djupedala Fastigheter AB, a landlord, belongs to Camilla Ekstam"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Sandhagen Lokaler AB"
+   ],
+   "found": [
+    "The contract with Sandhagen Lokaler AB ends on 2027-09-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Erik Dahlqvist"
+   ],
+   "found": [
+    "Erik Dahlqvist gets SEK 4,000,000 from Ådalsnäs Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Ingrid Ström"
+   ],
+   "found": [
+    "Ingrid Ström gets 2 miljoner kronor from Ådalsnäs Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "rights held by others",
+   "right": true,
+   "expected": [
+    "Lindhulta Konsult AB"
+   ],
+   "found": [
+    "Lindhulta Konsult AB owns the rights to control software TallView"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Bäckahult Programvara AB"
+   ],
+   "found": [
+    "Bäckahult Programvara AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "permit held by an outsider",
+   "right": true,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Djupedala Marin AB holds a permit but is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Ådalsnäs Kalibrering AB"
+   ],
+   "found": [
+    "The permit of Ådalsnäs Kalibrering AB for verksamhet med joniserande strålning ends on 2027-12-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "4",
+   "kind": "dispute that was not disclosed",
+   "right": true,
+   "expected": [
+    "Mossebo Kemi AB"
+   ],
+   "found": [
+    "The dispute with Mossebo Kemi AB is not in the seller's disclosures"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "loan can be called",
+   "right": true,
+   "expected": [
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Ljungtorpa Bank AB (publ) can call its loan when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "loan falls with another",
+   "right": true,
+   "expected": [
+    "Brännfors Bank AB (publ)"
+   ],
+   "found": [
+    "Brännfors Bank AB (publ) can call its loan because Ljungtorpa Bank AB (publ) can"
+   ],
+   "cited": 4,
+   "cited_right": 4,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "guarantee for an outsider",
+   "right": true,
+   "expected": [
+    "Lillhärna Service AB",
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Lillhärna Service AB guarantees the debt of Enhörna Marin AB, which is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "pledged twice",
+   "right": true,
+   "expected": [
+    "Lillhärna Service AB",
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "found": [
+    "The shares in Lillhärna Service AB are pledged to Grimsnäs Bank AB and Hultafall Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "found": [
+    "Hedlunda Fjärrvärme AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "contract ends on the sale",
+   "right": false,
+   "expected": [
+    "Åkernäs Fjärrvärme AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "contract ends on the sale",
+   "right": false,
+   "expected": [
+    "Gisselbo Stål AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "bound to one party",
+   "right": false,
+   "expected": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Kråkvik Läkemedel AB"
+   ],
+   "found": [
+    "The contract with Kråkvik Läkemedel AB ends on 2027-08-28"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Fagerlida Komponenter AB"
+   ],
+   "found": [
+    "Fagerlida Komponenter AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Alviksta Elektronik AB",
+    "Oskar Lindroth"
+   ],
+   "found": [
+    "Alviksta Elektronik AB, a supplier, belongs to Oskar Lindroth"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "customers with one owner",
+   "right": true,
+   "expected": [
+    "Skogvalla Industrier AB",
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "found": [
+    "Gisselbo Stål AB and Hedlunda Fjärrvärme AB belong to Skogvalla Industrier AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "deal with an insider",
+   "right": true,
+   "expected": [
+    "Enhörna Fastigheter AB",
+    "Mikael Dahlqvist"
+   ],
+   "found": [
+    "Enhörna Fastigheter AB, a landlord, belongs to Mikael Dahlqvist"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "ends soon",
+   "right": false,
+   "expected": [
+    "Lindhulta Lokaler AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Helena Sundell"
+   ],
+   "found": [
+    "Helena Sundell gets 5 000 000 kronor from Lillhärna Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "paid on the sale",
+   "right": true,
+   "expected": [
+    "Nils Åkerlind"
+   ],
+   "found": [
+    "Nils Åkerlind gets 4 MSEK from Lillhärna Mätteknik AB when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "rights held by others",
+   "right": true,
+   "expected": [
+    "Klintmåla Konsult AB"
+   ],
+   "found": [
+    "Klintmåla Konsult AB owns the rights to styrprogrammet TallView"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "contract ends on the sale",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Programvara AB"
+   ],
+   "found": [
+    "Dalkarlsbo Programvara AB can leave when the company is sold"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "permit held by an outsider",
+   "right": true,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Enhörna Marin AB holds a permit but is not part of the sale"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "ends soon",
+   "right": true,
+   "expected": [
+    "Lillhärna Kalibrering AB"
+   ],
+   "found": [
+    "The permit of Lillhärna Kalibrering AB for carry out work with ionising radiation ends on 2027-06-30"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 0,
+   "language": ""
+  },
+  {
+   "room": "5",
+   "kind": "dispute that was not disclosed",
+   "right": false,
+   "expected": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 0,
+   "language": ""
+  }
+ ],
+ "false alarms": [
+  {
+   "room": "1",
+   "kind": "paid on the sale",
+   "title": "Petra Lindroth gets SEK 1,000,000 from Granhulta Mätteknik AB when the company is sold"
+  },
+  {
+   "room": "2",
+   "kind": "paid on the sale",
+   "title": "Sofia Ekstam gets 1 MSEK from Norrbygda Mätteknik AB when the company is sold"
+  },
+  {
+   "room": "3",
+   "kind": "paid on the sale",
+   "title": "Johan Norling gets 1 MSEK from Strömsholma Mätteknik AB when the company is sold"
+  },
+  {
+   "room": "4",
+   "kind": "paid on the sale",
+   "title": "Per Hedvall gets 1 MSEK per år from Ådalsnäs Mätteknik AB when the company is sold"
+  },
+  {
+   "room": "5",
+   "kind": "open dispute",
+   "title": "Kvarnudda Läkemedel AB and Lillhärna Mätteknik AB are in a dispute"
+  },
+  {
+   "room": "5",
+   "kind": "open dispute",
+   "title": "Ulvshyttan Bygg AB and Lillhärna Service AB are in a dispute"
+  },
+  {
+   "room": "5",
+   "kind": "paid on the sale",
+   "title": "Per Ekstam gets 1 000 000 kronor per år from Lillhärna Mätteknik AB when the company is sold"
+  }
+ ],
+ "names": [
+  {
+   "room": "1",
+   "names": 45,
+   "companies and people": 36,
+   "wrongly merged": [],
+   "left apart": [
+    "Hultafall Läkemedel AB"
+   ],
+   "left apart and proposed": [
+    "Hultafall Läkemedel AB"
+   ]
+  },
+  {
+   "room": "2",
+   "names": 47,
+   "companies and people": 37,
+   "wrongly merged": [],
+   "left apart": [
+    "Tjärnvik Pappersbruk AB"
+   ],
+   "left apart and proposed": [
+    "Tjärnvik Pappersbruk AB"
+   ]
+  },
+  {
+   "room": "3",
+   "names": 46,
+   "companies and people": 37,
+   "wrongly merged": [],
+   "left apart": [
+    "Älghult Fjärrvärme AB"
+   ],
+   "left apart and proposed": [
+    "Älghult Fjärrvärme AB"
+   ]
+  },
+  {
+   "room": "4",
+   "names": 43,
+   "companies and people": 37,
+   "wrongly merged": [],
+   "left apart": [],
+   "left apart and proposed": []
+  },
+  {
+   "room": "5",
+   "names": 47,
+   "companies and people": 37,
+   "wrongly merged": [],
+   "left apart": [
+    "Västerholma Kemi AB"
+   ],
+   "left apart and proposed": [
+    "Västerholma Kemi AB"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "room": "1",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Forsaström Bank AB (publ)"
+   ],
+   "found": [
+    "Forsaström Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Forsaström Bank AB (publ)"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Forsaström Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Aspvik Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Aspvik Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [
+    "Aspvik Marin AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "found": [
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "found": [
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "customers_may_leave",
+   "right": true,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Klintmåla Livsmedel AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Häggfors Pappersbruk AB",
+    "Klintmåla Livsmedel AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "customers_may_leave",
+   "right": true,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Klintmåla Livsmedel AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Häggfors Pappersbruk AB",
+    "Klintmåla Livsmedel AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "supplier_of_board_member",
+   "right": true,
+   "expected": [
+    "Åkernäs Plast AB"
+   ],
+   "found": [
+    "Åkernäs Plast AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "supplier_of_board_member",
+   "right": true,
+   "expected": [
+    "Åkernäs Plast AB"
+   ],
+   "found": [
+    "Åkernäs Plast AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Häggfors Pappersbruk AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Häggfors Pappersbruk AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [
+    "Aspvik Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [
+    "Aspvik Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Erik Öhrn",
+    "Mikael Malmsten"
+   ],
+   "found": [
+    "Erik Öhrn",
+    "Mikael Malmsten",
+    "Petra Lindroth"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Erik Öhrn",
+    "Mikael Malmsten"
+   ],
+   "found": [
+    "Erik Öhrn",
+    "Mikael Malmsten",
+    "Petra Lindroth"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "En försäljning av aktierna i Köparen utgör inte en överlåtelse av avtalet och medför inte någon uppsägningsrätt för Säljaren"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Aspvik Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Eklövsta Läkemedel AB"
+   ],
+   "found": [
+    "Eklövsta Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Eklövsta Läkemedel AB"
+   ],
+   "found": [
+    "Eklövsta Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Bäckahult Kredit AB",
+    "Västerholma Kredit AB"
+   ],
+   "found": [
+    "Bäckahult Kredit AB",
+    "Västerholma Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Bäckahult Kredit AB",
+    "Västerholma Kredit AB"
+   ],
+   "found": [
+    "Västerholma Kredit AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [
+    "Bergsäter Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [
+    "Bergsäter Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [
+    "Ulrika Brandel"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Hultafall Kemi AB",
+    "Rönnfors Läkemedel AB",
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "Rönnfors Läkemedel AB",
+    "Stenbodal Läkemedel AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Hultafall Kemi AB",
+    "Rönnfors Läkemedel AB",
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "Rönnfors Läkemedel AB",
+    "Stenbodal Läkemedel AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Furunda Gjuteri AB"
+   ],
+   "found": [
+    "Furunda Gjuteri AB",
+    "Häggfors Plast AB",
+    "Rimbolund Gjuteri AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "supplier_of_board_member",
+   "right": true,
+   "expected": [
+    "Furunda Gjuteri AB"
+   ],
+   "found": [
+    "Furunda Gjuteri AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Brännfors Läkemedel AB",
+    "Grimsnäs Livsmedel AB"
+   ],
+   "found": [
+    "Brännfors Läkemedel AB",
+    "Grimsnäs Livsmedel AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Brännfors Läkemedel AB",
+    "Grimsnäs Livsmedel AB"
+   ],
+   "found": [
+    "Brännfors Läkemedel AB",
+    "Grimsnäs Livsmedel AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [
+    "Bergsäter Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [
+    "Bergsäter Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ulrika Brandel"
+   ],
+   "found": [
+    "Erik Dahlqvist",
+    "Sofia Ekstam",
+    "Ulrika Brandel"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ulrika Brandel"
+   ],
+   "found": [
+    "Erik Dahlqvist",
+    "Sofia Ekstam",
+    "Ulrika Brandel"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [
+    "Bergsäter Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Brännfors Kredit AB",
+    "Ramsvik Kredit AB"
+   ],
+   "found": [
+    "Brännfors Kredit AB",
+    "Ramsvik Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Brännfors Kredit AB",
+    "Ramsvik Kredit AB"
+   ],
+   "found": [
+    "Brännfors Kredit AB",
+    "Ramsvik Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "Cederhult Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "Cederhult Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [
+    "Ramsvik Kredit AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Eklövsta Bank AB (publ)",
+    "Lindhulta Kredit AB"
+   ],
+   "found": [
+    "Eklövsta Bank AB (publ)",
+    "Lindhulta Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Eklövsta Bank AB (publ)",
+    "Lindhulta Kredit AB"
+   ],
+   "found": [
+    "Eklövsta Bank AB (publ)",
+    "Lindhulta Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "customers_may_leave",
+   "right": true,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Ljungtorpa Fjärrvärme AB",
+    "Vintrosa Pappersbruk AB"
+   ],
+   "found": [
+    "Fagerlida Pappersbruk AB",
+    "Ljungtorpa Fjärrvärme AB",
+    "Vintrosa Pappersbruk AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "customers_may_leave",
+   "right": true,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Ljungtorpa Fjärrvärme AB",
+    "Vintrosa Pappersbruk AB"
+   ],
+   "found": [
+    "Fagerlida Pappersbruk AB",
+    "Ljungtorpa Fjärrvärme AB",
+    "Vintrosa Pappersbruk AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Rimbolund Elektronik AB"
+   ],
+   "found": [
+    "Hedlunda Elektronik AB",
+    "Rimbolund Elektronik AB",
+    "Sjöryda Elektronik AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "supplier_of_board_member",
+   "right": true,
+   "expected": [
+    "Rimbolund Elektronik AB"
+   ],
+   "found": [
+    "Rimbolund Elektronik AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Sandhagen Stål AB"
+   ],
+   "found": [
+    "Fagerlida Pappersbruk AB",
+    "Sandhagen Stål AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Sandhagen Stål AB"
+   ],
+   "found": [
+    "Fagerlida Pappersbruk AB",
+    "Sandhagen Stål AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [
+    "Cederhult Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_landlord",
+   "right": true,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [
+    "Cederhult Invest AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Rosenlund",
+    "Oskar Hallgren"
+   ],
+   "found": [
+    "Helena Rosenlund",
+    "Johan Norling",
+    "Oskar Hallgren"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Rosenlund",
+    "Oskar Hallgren"
+   ],
+   "found": [
+    "Helena Rosenlund",
+    "Johan Norling",
+    "Oskar Hallgren"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "Cederhult Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Kvarnudda Kemi AB"
+   ],
+   "found": [
+    "Kvarnudda Kemi AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Kvarnudda Kemi AB"
+   ],
+   "found": [
+    "Kvarnudda Kemi AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "not_in_the_room",
+   "right": false,
+   "expected": [],
+   "found": [
+    "Strömsholma Holding AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "not_in_the_room",
+   "right": false,
+   "expected": [],
+   "found": [
+    "Häggfors Stål AB",
+    "Kvarnudda Kemi AB",
+    "Västerholma Energi AB",
+    "Älghult Fjärrvärme AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Hultafall Bank AB (publ)",
+    "Svanhalla Bank AB (publ)"
+   ],
+   "found": [
+    "Hultafall Bank AB (publ)",
+    "Svanhalla Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Hultafall Bank AB (publ)",
+    "Svanhalla Bank AB (publ)"
+   ],
+   "found": [
+    "Hultafall Bank AB (publ)",
+    "Svanhalla Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Djupedala Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Djupedala Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [
+    "Svanhalla Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Finans AB",
+    "Furunda Finans AB"
+   ],
+   "found": [
+    "Dalkarlsbo Finans AB",
+    "Furunda Finans AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Finans AB",
+    "Furunda Finans AB"
+   ],
+   "found": [
+    "Dalkarlsbo Finans AB",
+    "Furunda Finans AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "customers_may_leave",
+   "right": true,
+   "expected": [
+    "Alviksta Läkemedel AB",
+    "Mossebo Kemi AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Alviksta Läkemedel AB",
+    "Mossebo Kemi AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "customers_may_leave",
+   "right": true,
+   "expected": [
+    "Alviksta Läkemedel AB",
+    "Mossebo Kemi AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Alviksta Läkemedel AB",
+    "Mossebo Kemi AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Ytterhed Komponenter AB"
+   ],
+   "found": [
+    "Gisselbo Plast AB",
+    "Skogvalla Komponenter AB",
+    "Ytterhed Komponenter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "supplier_of_board_member",
+   "right": true,
+   "expected": [
+    "Ytterhed Komponenter AB"
+   ],
+   "found": [
+    "Ytterhed Komponenter AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Kråkvik Fjärrvärme AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Kråkvik Fjärrvärme AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Kråkvik Fjärrvärme AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Kråkvik Fjärrvärme AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [
+    "Djupedala Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [
+    "Djupedala Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ingrid Ström"
+   ],
+   "found": [
+    "Erik Dahlqvist",
+    "Ingrid Ström",
+    "Per Hedvall"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ingrid Ström"
+   ],
+   "found": [
+    "Erik Dahlqvist",
+    "Ingrid Ström",
+    "Per Hedvall"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Djupedala Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Mossebo Kemi AB"
+   ],
+   "found": [
+    "Mossebo Kemi AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Mossebo Kemi AB"
+   ],
+   "found": [
+    "Mossebo Kemi AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Brännfors Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Brännfors Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "lender_may_call",
+   "right": true,
+   "expected": [
+    "Brännfors Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Brännfors Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Enhörna Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Enhörna Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_guaranteed",
+   "right": true,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [
+    "Enhörna Invest AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "found": [
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "found": [
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB",
+    "Åkernäs Fjärrvärme AB"
+   ],
+   "found": [
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB",
+    "Åkernäs Fjärrvärme AB"
+   ],
+   "found": [
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Alviksta Elektronik AB"
+   ],
+   "found": [
+    "Alviksta Elektronik AB",
+    "Fagerlida Komponenter AB",
+    "Svanhalla Gjuteri AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "supplier_of_board_member",
+   "right": true,
+   "expected": [
+    "Alviksta Elektronik AB"
+   ],
+   "found": [
+    "Alviksta Elektronik AB"
+   ],
+   "cited": 3,
+   "cited_right": 3,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "found": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "customers_with_one_owner",
+   "right": true,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "found": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [
+    "Enhörna Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [
+    "Lindhulta Lokaler AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Sundell",
+    "Nils Åkerlind"
+   ],
+   "found": [
+    "Helena Sundell",
+    "Nils Åkerlind",
+    "Per Ekstam"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Sundell",
+    "Nils Åkerlind"
+   ],
+   "found": [
+    "Helena Sundell",
+    "Nils Åkerlind",
+    "Per Ekstam"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Enhörna Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "found": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "found": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  }
+ ],
+ "plain search": [
+  {
+   "room": "1",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Forsaström Bank AB (publ)"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Forsaström Bank AB (publ)"
+   ],
+   "found": [
+    "any other lender to the Borrower or to a company in its group"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [
+    "Aspvik Marin AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "found": [
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "pledged_to",
+   "right": false,
+   "expected": [
+    "Björkvreten Finans AB",
+    "Ljungtorpa Finans AB"
+   ],
+   "found": [
+    "Björkvreten Finans AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Klintmåla Livsmedel AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Att nuvarande huvudägare inte längre innehar mer än 50 procent av kapitalet i Leverantören utgör grund för uppsägning från Kundens sida"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Klintmåla Livsmedel AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Att nuvarande huvudägare inte längre innehar mer än 50 procent av kapitalet i Leverantören utgör grund för uppsägning från Kundens sida"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Åkernäs Plast AB"
+   ],
+   "found": [
+    "Ingrid Tegnér"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Åkernäs Plast AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Häggfors Pappersbruk AB",
+    "Svanhalla Livsmedel AB"
+   ],
+   "found": [
+    "Ingrid Tegnér"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [
+    "Aspvik Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Aspvik Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "paid_on_sale",
+   "right": true,
+   "expected": [
+    "Erik Öhrn",
+    "Mikael Malmsten"
+   ],
+   "found": [
+    "Erik Öhrn",
+    "Mikael Malmsten"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "paid_on_sale",
+   "right": true,
+   "expected": [
+    "Erik Öhrn",
+    "Mikael Malmsten"
+   ],
+   "found": [
+    "Erik Öhrn",
+    "Mikael Malmsten"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "En försäljning av aktierna i Köparen utgör inte en överlåtelse av avtalet och medför inte någon uppsägningsrätt för Säljaren"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Aspvik Marin AB"
+   ],
+   "found": [
+    "Granhulta Mätteknik AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Eklövsta Läkemedel AB"
+   ],
+   "found": [
+    "Ytterhed Läkemedel AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Eklövsta Läkemedel AB"
+   ],
+   "found": [
+    "Eklövsta Läkemedel AB",
+    "Erik Öhrn",
+    "Lommaryd Komponenter AB",
+    "Sjöryda Energi AB",
+    "Ytterhed Läkemedel AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "1",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "1",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Bäckahult Kredit AB",
+    "Västerholma Kredit AB"
+   ],
+   "found": [
+    "Bäckahult Kredit AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Bäckahult Kredit AB",
+    "Västerholma Kredit AB"
+   ],
+   "found": [
+    "En uppsägningsgrund föreligger även när annan långivare till Låntagaren eller bolag i samma koncern har rätt att kräva förtida återbetalning"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [
+    "Västerholma Kredit AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [
+    "Västerholma Kredit AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [
+    "Ulrika Brandel"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "pledged_to",
+   "right": false,
+   "expected": [
+    "Dalkarlsbo Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Dalkarlsbo Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Hultafall Kemi AB",
+    "Rönnfors Läkemedel AB",
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Hultafall Kemi AB",
+    "Rönnfors Läkemedel AB",
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "If the majority of the shares in the Customer passes to a competitor of the Supplier, the Supplier may end this agreement at once"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Furunda Gjuteri AB"
+   ],
+   "found": [
+    "Bergsäter Invest AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Furunda Gjuteri AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Brännfors Läkemedel AB",
+    "Grimsnäs Livsmedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Brännfors Läkemedel AB",
+    "Grimsnäs Livsmedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Bergsäter Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "paid_on_sale",
+   "right": true,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ulrika Brandel"
+   ],
+   "found": [
+    "Erik Dahlqvist",
+    "Ulrika Brandel"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ulrika Brandel"
+   ],
+   "found": [
+    "Erik Dahlqvist"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Bergsäter Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Stenbodal Läkemedel AB"
+   ],
+   "found": [
+    "Björkvreten Fjärrvärme AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "2",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "2",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Brännfors Kredit AB",
+    "Ramsvik Kredit AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Brännfors Kredit AB",
+    "Ramsvik Kredit AB"
+   ],
+   "found": [
+    "Krediten kan sägas upp i förtid om någon annan finansiell skuld hos Låntagaren eller dess koncernbolag förklaras förfallen till betalning före avtalad förfallodag"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "Ramsvik Kredit AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "80 miljoner kronor"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [
+    "Ramsvik Kredit AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Eklövsta Bank AB (publ)",
+    "Lindhulta Kredit AB"
+   ],
+   "found": [
+    "Eklövsta Bank AB (publ)",
+    "Lindhulta Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "pledged_to",
+   "right": false,
+   "expected": [
+    "Eklövsta Bank AB (publ)",
+    "Lindhulta Kredit AB"
+   ],
+   "found": [
+    "Eklövsta Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Ljungtorpa Fjärrvärme AB",
+    "Vintrosa Pappersbruk AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Ljungtorpa Fjärrvärme AB",
+    "Vintrosa Pappersbruk AB"
+   ],
+   "found": [
+    "Should more than fifty per cent of the shares or voting rights in the Supplier be transferred, whether directly or through a parent company, the Customer is entitled to bring this agreement to an end"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Rimbolund Elektronik AB"
+   ],
+   "found": [
+    "Strömsholma Holding AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Rimbolund Elektronik AB"
+   ],
+   "found": [
+    "Per Tegnér"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Sandhagen Stål AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Fagerlida Pappersbruk AB",
+    "Sandhagen Stål AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Cederhult Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Rosenlund",
+    "Oskar Hallgren"
+   ],
+   "found": [
+    "Helena Rosenlund"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Rosenlund",
+    "Oskar Hallgren"
+   ],
+   "found": [
+    "Helena Rosenlund"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Cederhult Marin AB"
+   ],
+   "found": [
+    "Cederhult Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Kvarnudda Kemi AB"
+   ],
+   "found": [
+    "Västerholma Energi AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Kvarnudda Kemi AB"
+   ],
+   "found": [
+    "Strömsholma Mätteknik AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "3",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "3",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Hultafall Bank AB (publ)",
+    "Svanhalla Bank AB (publ)"
+   ],
+   "found": [
+    "Ådalsnäs Mätteknik AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Hultafall Bank AB (publ)",
+    "Svanhalla Bank AB (publ)"
+   ],
+   "found": [
+    "Hultafall Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Ådalsnäs Mätteknik AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Djupedala Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [
+    "Svanhalla Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "pledged_to",
+   "right": false,
+   "expected": [
+    "Dalkarlsbo Finans AB",
+    "Furunda Finans AB"
+   ],
+   "found": [
+    "Furunda Finans AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "pledged_to",
+   "right": false,
+   "expected": [
+    "Dalkarlsbo Finans AB",
+    "Furunda Finans AB"
+   ],
+   "found": [
+    "Dalkarlsbo Finans AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Alviksta Läkemedel AB",
+    "Mossebo Kemi AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Alviksta Läkemedel AB",
+    "Mossebo Kemi AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Kunden rätt att frånträda avtalet inom sextio dagar från det att Kunden fått kännedom om förändringen"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Ytterhed Komponenter AB"
+   ],
+   "found": [
+    "Skogvalla Komponenter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Ytterhed Komponenter AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Kråkvik Fjärrvärme AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Kråkvik Fjärrvärme AB",
+    "Tjärnvik Läkemedel AB"
+   ],
+   "found": [
+    "Ulvshyttan Industrier AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [
+    "Djupedala Fastigheter AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Djupedala Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "paid_on_sale",
+   "right": true,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ingrid Ström"
+   ],
+   "found": [
+    "Erik Dahlqvist",
+    "Ingrid Ström"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "paid_on_sale",
+   "right": true,
+   "expected": [
+    "Erik Dahlqvist",
+    "Ingrid Ström"
+   ],
+   "found": [
+    "Erik Dahlqvist",
+    "Ingrid Ström"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Djupedala Marin AB"
+   ],
+   "found": [
+    "Djupedala Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Mossebo Kemi AB"
+   ],
+   "found": [
+    "Fagerlida Energi AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Mossebo Kemi AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "4",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "4",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Brännfors Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "lender_may_call",
+   "right": false,
+   "expected": [
+    "Brännfors Bank AB (publ)",
+    "Ljungtorpa Bank AB (publ)"
+   ],
+   "found": [
+    "Enhörna Invest AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "guaranteed_outside",
+   "right": false,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Brännfors Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "guaranteed_outside",
+   "right": true,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Enhörna Marin AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_guaranteed",
+   "right": false,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [
+    "Brännfors Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "pledged_to",
+   "right": true,
+   "expected": [
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "found": [
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "cited": 2,
+   "cited_right": 2,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "pledged_to",
+   "right": false,
+   "expected": [
+    "Grimsnäs Bank AB (publ)",
+    "Hultafall Kredit AB"
+   ],
+   "found": [
+    "Brännfors Bank AB (publ)"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB",
+    "Åkernäs Fjärrvärme AB"
+   ],
+   "found": [
+    "Kunden har rätt att i förtid avsluta samarbetet om en utomstående förvärvar aktiemajoriteten i Leverantören"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "customers_may_leave",
+   "right": false,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB",
+    "Åkernäs Fjärrvärme AB"
+   ],
+   "found": [
+    "Helena Sundell",
+    "Nils Åkerlind"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Alviksta Elektronik AB"
+   ],
+   "found": [
+    "Lillhärna Holding AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "supplier_of_board_member",
+   "right": false,
+   "expected": [
+    "Alviksta Elektronik AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "customers_with_one_owner",
+   "right": false,
+   "expected": [
+    "Gisselbo Stål AB",
+    "Hedlunda Fjärrvärme AB"
+   ],
+   "found": [
+    "Lillhärna Holding AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 3,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "owner_of_landlord",
+   "right": false,
+   "expected": [
+    "Enhörna Invest AB"
+   ],
+   "found": [
+    "Lindhulta Lokaler AB"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Sundell",
+    "Nils Åkerlind"
+   ],
+   "found": [
+    "Per Ekstam"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "paid_on_sale",
+   "right": false,
+   "expected": [
+    "Helena Sundell",
+    "Nils Åkerlind"
+   ],
+   "found": [
+    "Per Ekstam"
+   ],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "permit_outside",
+   "right": false,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "permit_outside",
+   "right": true,
+   "expected": [
+    "Enhörna Marin AB"
+   ],
+   "found": [
+    "Enhörna Marin AB"
+   ],
+   "cited": 2,
+   "cited_right": 0,
+   "hops": 2,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "opponent",
+   "right": false,
+   "expected": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "opponent",
+   "right": true,
+   "expected": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "found": [
+    "Kvarnudda Läkemedel AB"
+   ],
+   "cited": 1,
+   "cited_right": 1,
+   "hops": 1,
+   "language": "en"
+  },
+  {
+   "room": "5",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "sv"
+  },
+  {
+   "room": "5",
+   "kind": "not_in_the_room",
+   "right": true,
+   "expected": [],
+   "found": [],
+   "cited": 0,
+   "cited_right": 0,
+   "hops": 1,
+   "language": "en"
+  }
+ ]
+}
