@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from benchmark.score import Truth, risks
+from dealgraph.api import Views
 from dealgraph.room import Room
 
 FOLDER = Path(__file__).parents[1] / "example/tallmora"
@@ -31,3 +32,9 @@ def test_the_answers_are_stored_and_depend_on_the_viewer(room):
     assert team[4] == {"twice a year", "två gånger per år"}
     assert asked["Lender"] == [set(), set(), team[2], team[3], set()]
     assert asked["Commercial adviser"][:4] == [team[0], team[1], set(), set()]
+
+
+def test_a_step_says_who_is_meant_when_the_document_uses_an_old_name(room):
+    called = [s["called"] for f in Views(room).findings(0) for s in f["steps"] if s["called"]]
+    assert called
+    assert all(c == {"Grimsnäs Pappersbruk AB": "Ekeberga Teknik AB"} for c in called)

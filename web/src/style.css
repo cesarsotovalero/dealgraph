@@ -296,6 +296,10 @@ button:disabled {
   margin-block: 0.35rem 0.45rem;
   line-height: 1.5;
 }
+.slip span {
+  display: block;
+  margin-bottom: 0.45rem;
+}
 .slip:hover small {
   color: var(--thread-text);
   text-decoration: underline;

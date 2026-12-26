@@ -41,8 +41,13 @@ export function Thread({ steps, onOpen }: { steps: Step[]; onOpen: (step: Step) 
         <li key={`${step.text}${step.document}${step.line}`}>
           <span className="pin" />
           <button type="button" className="slip" onClick={() => onOpen(step)}>
-            <strong>{step.text}</strong>
+            {step.text !== step.quote && <strong>{step.text}</strong>}
             <q>{step.quote}</q>
+            {Object.entries(step.called).map(([name, here]) => (
+              <span key={name}>
+                {here} is {name}.
+              </span>
+            ))}
             <small>
               {step.path.split('/').at(-1)}, page {step.page}
             </small>

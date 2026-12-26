@@ -21,6 +21,7 @@ from dealgraph.documents import PAGE, Document, digest
 from dealgraph.flags import Step, findings, owns
 from dealgraph.graph import Graph
 from dealgraph.model import ModelError
+from dealgraph.names import key
 from dealgraph.room import Room
 
 PDFIUM = Lock()  # it breaks when two threads use it
@@ -55,8 +56,15 @@ class Views:
     def step(self, g: Graph, step: Step) -> dict[str, Any]:
         document = g.documents[step.source.document][0]
         line = document.lines[step.source.line]
+        here = {
+            e.name: written
+            for e in g.names.entities.values()
+            if e.name in step.text and (written := [n for n, papers in e.names.items() if document.path in papers])
+        }
         return {
             "text": step.text,
+            # Such as the old name of a company. Without it, the quote seems to be about somebody else.
+            "called": {name: w[0] for name, w in here.items() if key(name) not in map(key, w)},
             "quote": g.quote(step.source),
             "document": document.id,
             "path": document.path,

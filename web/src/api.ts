@@ -11,6 +11,8 @@ export interface Deal {
 
 export interface Step {
   text: string
+  /** Names in the text that this document writes in another way. */
+  called: Record<string, string>
   quote: string
   document: string
   path: string
