@@ -60,7 +60,8 @@ jobs:
         with:
           persist-credentials: false
       - run: pipx install "uv==$UV_VERSION"
-      - run: uv audit --locked
+      # A flaw in the calculator of Pillow, ImageMath, which nothing here uses. Fails again once there is a fixed version.
+      - run: uv audit --locked --ignore-until-fixed GHSA-rr9w-vmjp-9cg9
       - run: npm audit --prefix web --audit-level=high
 
   image:
@@ -82,5 +83,7 @@ jobs:
           docker run --detach --name app --publish 8080:8080 dealgraph:ci
           curl --silent --show-error --fail --retry 10 --retry-all-errors --retry-delay 1 localhost:8080/api/deal.json
           curl --silent --show-error --fail localhost:8080/ | grep --quiet '<div id="root">'
-          curl --silent --show-error --fail localhost:8080/api/0/findings.json | grep --quiet '"kind"'
+          curl --silent --show-error --fail localhost:8080/api/0/findings.json > findings.json
+          document=$(jq --raw-output '.[0].steps[0].document' findings.json)
+          curl --silent --show-error --fail "localhost:8080/api/0/documents/$document/1.png" | file - | grep --quiet PNG
           docker logs app
