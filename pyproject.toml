@@ -12,6 +12,7 @@ dependencies = [
     "httpx>=0.29",
     "lxml>=6.2",
     "numpy>=2.5",
+    "pillow>=13.0", # draws the pages for pypdfium2, which does not ask for it by itself
     "pydantic>=2.14",
     "pypdfium2>=5.16",
     "python-docx>=1.2",
