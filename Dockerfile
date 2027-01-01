@@ -5,7 +5,7 @@ RUN npm ci
 COPY web/ ./
 RUN npm run build -- --outDir /built
 
-FROM python:3.13-slim-trixie
+FROM python:3.15-slim-trixie
 RUN pip install --no-cache-dir uv==0.11.32
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md LICENSE ./
